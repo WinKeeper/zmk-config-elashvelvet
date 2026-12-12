@@ -14,6 +14,8 @@ manifest:
       url-base: https://github.com/infused-kim
     - name: gpeye
       url-base: https://github.com/GPeye
+    - name: a741725193
+      url-base: https://github.com/a741725193
   projects:
     - name: zmk
       remote: cormoran
@@ -81,4 +83,8 @@ manifest:
     # ---- third-party helpers still needed by this firmware ----
     - name: mario-peripheral-animation
       remote: gpeye
+      revision: main
+    # ---- custom nice!view HUD ----
+    - name: zmk-hud
+      remote: a741725193
       revision: main
