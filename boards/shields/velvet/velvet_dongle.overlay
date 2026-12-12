@@ -1,0 +1,32 @@
+/*
+ * Velvet receiver (dongle) - keyboard side definition.
+ *
+ * Built together with the `dongle-lcd` shield from the ZMK-DONGLE-LCD module
+ * (see build.yaml):
+ *
+ *   shield: velvet_dongle dongle-lcd
+ *
+ * The receiver definition is owned by ZMK-DONGLE-LCD:
+ *   - mock kscan (no switches on the dongle)
+ *   - ST7789 240x280 panel, backlight and idle blanking
+ *   - portrait Operator status screen and fonts
+ *   - split pointer relay (trackball from the right half)
+ *   - battery / connection RGB indicator
+ *   - USB / BLE / Studio / 5 host profiles
+ *
+ * This file only adds what makes the receiver belong to Velvet: the matrix
+ * transform, the physical layout reported to ZMK Studio and the (disabled)
+ * encoder entry the keymap refers to.
+ *
+ * Do not add a kscan, battery_rgb, split_inputs, mipi_dbi / ST7789 node or
+ * display settings here; they would duplicate the module definitions.
+ */
+#include "velvet_transform.dtsi"
+#include "velvet-layouts.dtsi"
+#include "velvet_sensors.dtsi"
+
+/ {
+	chosen {
+		zmk,physical-layout = &velvet_layout;
+	};
+};

@@ -1,0 +1,165 @@
+# 键盘 + 接收器（Dongle）架构
+
+Velvet 现在由 **一个接收器 + 左右两个键盘半体** 组成：
+
+```text
+                 ┌──────────────────────────────┐
+  左半体 ──BLE──▶ │  接收器 (eyelash_nano)        │ ──USB/BLE──▶ 主机
+  velvet_         │  velvet_dongle + dongle-lcd   │
+  peripheral_left │  split central / 屏幕 / UI     │
+                 └──────────────────────────────┘
+  右半体 ──BLE──▶        ▲
+  velvet_peripheral_right│ 轨迹球（PMW3610）
+```
+
+- **接收器** 负责 split central、USB / BLE 输出、ST7789 屏幕、portrait 状态屏、电池/连接 RGB、ZMK Studio。
+- **左右半体** 只负责采集：矩阵按键、左半 EC11 编码器、右半 PMW3610 轨迹球。
+- 轨迹球事件由右半体通过 `zmk,input-split` 中继到接收器，由接收器发送鼠标报告。
+
+接收器的硬件与 UI 定义 **全部来自** [ZMK-DONGLE-LCD](https://github.com/a741725193/ZMK-DONGLE-LCD) 模块的 `dongle-lcd` shield。本仓库只保留键盘侧定义。
+
+## 1. 责任划分
+
+| 内容 | 归属 |
+|---|---|
+| USB / BLE / Studio RPC / 5 个 host profile | ZMK-DONGLE-LCD |
+| split central 角色、mock kscan | ZMK-DONGLE-LCD |
+| ST7789 240×280 面板、SPI3 / MIPI-DBI、背光 PWM | ZMK-DONGLE-LCD |
+| portrait 状态屏（Operator）、字体、LVGL 配置 | ZMK-DONGLE-LCD |
+| 空闲熄屏 / 唤醒（split 按键、轨迹球、编码器） | ZMK-DONGLE-LCD |
+| 电池 / 连接状态 RGB（WS2812） | ZMK-DONGLE-LCD |
+| 轨迹球中继（`split_inputs` / `pointer_listener`） | ZMK-DONGLE-LCD |
+| matrix transform | 本仓库 |
+| physical layout（Studio 显示） | 本仓库 |
+| 左半 EC11 编码器 / `sensors` | 本仓库 |
+| keymap、层名（`display-name`） | 本仓库 |
+| 左右半体矩阵、轨迹球 SPI | 本仓库 |
+
+## 2. 构建矩阵
+
+`build.yaml`：
+
+| artifact | board | shield | 说明 |
+|---|---|---|---|
+| `velvet_dongle` | `eyelash_nano` | `velvet_dongle dongle-lcd` | 接收器，带 Studio USB RPC |
+| `velvet_peripheral_left` | `eyelash_nano` | `velvet_peripheral_left` | 左半体（EC11） |
+| `velvet_peripheral_right` | `eyelash_nano` | `velvet_peripheral_right` | 右半体（轨迹球） |
+| `settings_reset` | `eyelash_nano` | `settings_reset` | 清空配对/设置 |
+
+shield 顺序很重要：`velvet_dongle` 在前，`dongle-lcd` 在后；后者提供 receiver 硬件与 UI。
+
+## 3. west.yml 引用
+
+```yaml
+    - name: ZMK-DONGLE-LCD
+      remote: a741725193
+      revision: main
+```
+
+说明：
+
+- `main`（2026-12-13 更新，`a4d8174`）现在是**自包含的接收器定义**：
+  vendored ST7789 驱动、Operator portrait 状态屏与字库、背光/方向/空闲熄屏、
+  split 连接状态桥、mock kscan + 轨迹球中继、按半体数推导 profile 数，
+  以及 `docs/NEW_KEYBOARD.md` 的接入契约。
+- `TEST-A-ui` 是在 main 之上做 A-UI 主题（工业风黄色）的分支，结构相同；
+  如果想要 A-UI 外观，把 `revision` 改成 `TEST-A-ui` 即可。
+- 本仓库按 main 的契约实现：接收器侧只提供 transform / physical layout / sensors，
+  不定义 kscan、屏幕、背光、RGB、split 输入和任何接收器引脚。
+- 同时移除了不再需要的 `prospector-zmk-module` 与 `tokyo2006/zmk-battery-rgb`：
+  - 屏幕、UI、背光和驱动都改由 ZMK-DONGLE-LCD 提供，不再使用 `prospector_adapter`；
+  - 电池 RGB 已内置在 ZMK-DONGLE-LCD（`CONFIG_ZMK_BATTERY_RGB`），两个模块同时存在会重复定义该符号。
+
+## 4. 本仓库的结构变化
+
+```text
+boards/shields/velvet/
+├── velvet_transform.dtsi      # 新增：matrix transform（三个固件共用）
+├── velvet_sensors.dtsi        # 新增：EC11 + sensors（三个固件共用）
+├── velvet-layouts.dtsi        # physical layout
+├── velvet.dtsi                # 仅左右半体：kscan + chosen
+├── velvet_dongle.overlay      # 新增：接收器的键盘侧定义（无 kscan/屏幕）
+├── velvet_dongle.conf         # 新增：键盘名 / 半体数 / UI 品牌
+├── velvet_peripheral_left.*
+├── velvet_peripheral_right.*
+├── trackball.dtsi
+└── split_input_common.dtsi
+```
+
+已删除：
+
+- `velvet_central_dongle.overlay` / `velvet_central_dongle.conf` — 旧接收器定义整体由 `dongle-lcd` 接管；
+- `boards/shields/velvet/boards/eyelash_nano.overlay` — 里面的 ST7789 SPI3 / PWM1 / WS2812 / MIPI-DBI 引脚全部是接收器的，现已由 ZMK-DONGLE-LCD 的同名 board overlay 提供。保留会导致 `battery_rgb` 节点重复定义。
+
+`config/velvet.keymap` 不需要改名：ZMK 会按 shield 目录名 `velvet` 查找，三个固件共用同一份 keymap。
+
+## 5. 接收器 conf 只写键盘信息
+
+```ini
+CONFIG_ZMK_KEYBOARD_NAME="Velvet"
+CONFIG_ZMK_SPLIT_BLE_CENTRAL_PERIPHERALS=2
+CONFIG_ZMK_DONGLE_LCD_USER_NAME="VELVET"
+```
+
+不要在这里重复：
+
+- `CONFIG_BT_MAX_PAIRED`：模块按 `ZMK_SPLIT_BLE_CENTRAL_PERIPHERALS` 推导，保证 5 个 host profile；
+- `CONFIG_ZMK_SPLIT_ROLE_CENTRAL`：`dongle-lcd` 的 `Kconfig.defconfig` 已设置；
+- LVGL / VDB / 内存池 / 线程栈 / 背光 / 熄屏：模块统一维护；
+- RGB 状态灯、触摸、环境光：模块自己定义。
+
+UI 里 `ZMK_BLE_PROFILE_COUNT == CONFIG_ZMK_DONGLE_LCD_PROFILE_COUNT` 有编译期断言：
+2 个半体 + 7 个 bond 槽位 → 5 个 profile。改半体数量时只需改 `CONFIG_ZMK_SPLIT_BLE_CENTRAL_PERIPHERALS`。
+
+## 6. 接收器硬件接线（模块定义）
+
+| 信号 | 引脚 |
+|---|---|
+| SCK | P0.19 |
+| MOSI | P0.07 |
+| CS | P0.17 |
+| DC | P0.14 |
+| RESET | P0.03 |
+| BLK | P0.23（PWM1，反相） |
+| 电池/连接 RGB | P0.06（3 颗 WS2812 并联，按 1 颗驱动，3 像素逻辑） |
+
+接收器引脚**完全按 ZMK-DONGLE-LCD 的 `dongle-lcd` 定义**，本仓库不再覆盖任何接收器引脚。
+下表就是构建时实际生效的接线（来自模块的 `boards/shields/dongle-lcd/boards/eyelash_nano.overlay`
+和 `dongle_lcd.dtsi`）：
+
+| 信号 | 引脚 |
+|---|---|
+| SCK | P0.19 |
+| MOSI | P0.07 |
+| CS | P0.17 |
+| DC | P0.14 |
+| RESET | P0.03 |
+| BLK | P0.23（PWM1，反相） |
+| 电池/连接 RGB | P0.06（3 颗 WS2812 并联，按 1 颗驱动，3 像素逻辑） |
+
+与旧版 `velvet_central_dongle` 的差异：
+
+1. **RGB 数据脚**：旧版 dongle overlay 用 `P0.11`，该定义已删除；接收器现在按模块的 `P0.06`。
+   如果实际 PCB 不是 `P0.06`，应在 ZMK-DONGLE-LCD 模块里改引脚，而不是在本仓库覆盖，
+   这样接收器定义始终只有一份。
+2. **触摸 / 环境光**：旧版接收器使用 CST816S（I2C0，P0.08/P0.12，INT P0.21，RST P0.30）和
+   APDS9960（I2C1，INT P0.10）。ZMK-DONGLE-LCD 的接收器不使用这两个器件（固定亮度 + 空闲熄屏），
+   模块会把 `&i2c0` 关掉，因此本仓库也不再声明 I2C / 触摸 / 环境光。
+
+## 7. 排查
+
+| 现象 | 检查 |
+|---|---|
+| 屏幕全黑 | 确认 build.yaml 里 shield 是 `velvet_dongle dongle-lcd`；不要覆盖 `CONFIG_LV_COLOR_DEPTH` / `LV_Z_*` |
+| 编译期 profile 断言失败 | `ZMK_SPLIT_BLE_CENTRAL_PERIPHERALS` 与 `CONFIG_ZMK_DONGLE_LCD_PROFILE_COUNT` 不匹配 |
+| Studio 连不上 | 确认 dongle 目标带 `snippet: studio-rpc-usb-uart` 和 `-DCONFIG_ZMK_STUDIO=y` |
+| 轨迹球不动 | 右半体 `CONFIG_PMW3610=y`；接收器 `dongle-lcd` 的 `pointer_split`（reg 0）与右半体 `trackball_split`（reg 0）必须同号 |
+| 电池灯不亮/颜色不对 | 上面第 6 节的 RGB 引脚差异；模块的 1 像素逻辑会显示最低电量 |
+
+## 8. 相关文件
+
+- 模块：`config/west.yml`
+- 构建：`build.yaml`
+- 接收器：`boards/shields/velvet/velvet_dongle.{overlay,conf}`、`Kconfig.shield/defconfig`
+- 半体：`boards/shields/velvet/velvet_peripheral_{left,right}.{overlay,conf}`
+- 键位：`config/velvet.keymap`

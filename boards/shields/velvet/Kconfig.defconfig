@@ -1,17 +1,23 @@
 # Copyright (c) 2020 The ZMK Contributors
 # SPDX-License-Identifier: MIT
 
-if SHIELD_VELVET_CENTRAL_DONGLE
+if SHIELD_VELVET_DONGLE
 
+# The receiver is the split central. The ZMK-DONGLE-LCD `dongle-lcd` shield
+# sets the same defaults; keeping them here means velvet_dongle stays a valid
+# central even if it is built without the module.
 config ZMK_KEYBOARD_NAME
     default "Velvet"
 
 config ZMK_SPLIT_ROLE_CENTRAL
     default y
 
+config ZMK_SPLIT_BLE_CENTRAL_PERIPHERALS
+    default 2
+
 endif
 
-if SHIELD_VELVET_CENTRAL_DONGLE || SHIELD_VELVET_PERIPHERAL_LEFT || SHIELD_VELVET_PERIPHERAL_RIGHT
+if SHIELD_VELVET_DONGLE || SHIELD_VELVET_PERIPHERAL_LEFT || SHIELD_VELVET_PERIPHERAL_RIGHT
 
 config ZMK_SPLIT
     default y

@@ -50,14 +50,26 @@ manifest:
     - name: zmk-driver-pmw3610-with-custom-studio-rpc
       import: true
     # TPS43 touchpad (Azoteq IQS5xx) + Studio RPC
-    # Disabled on this branch to free RAM; re-enabled on the right half
-    # in the `dongle_trackpad` branch.
-    # - name: tps43-input-module
-    #   remote: tokyo2006
-    #   import: true
-    # Battery-level RGB indicator LED
-    - name: zmk-battery-rgb
+    # ZMK-DONGLE-LCD's `dongle-lcd.conf` opts into CONFIG_ZMK_TPS43_STUDIO_RPC
+    # and CONFIG_ZMK_TPS43_SPLIT_RPC_RELAY, so the module must be present for
+    # those symbols to exist. The Velvet right half uses a PMW3610 trackball
+    # and has no azoteq,iqs5xx node, so the touchpad driver itself stays off;
+    # only the RPC/relay plumbing is compiled.
+    - name: tps43-input-module
       remote: tokyo2006
+      revision: feat/tps43-split-relay-main
+    # ---- Receiver (dongle) + portrait LCD ----
+    # Owns the receiver hardware, the ST7789 panel, the portrait UI, the
+    # split pointer relay, the battery / connection RGB and the host profiles.
+    # The keyboard halves and this repository only provide the transform,
+    # physical layout, encoder/sensors, keymap and layer names.
+    - name: ZMK-DONGLE-LCD
+      remote: a741725193
+      # `main` is the self-contained receiver (vendored ST7789 driver,
+      # Operator portrait UI, backlight/idle, split status bridge, profile
+      # count derived from the half count). `TEST-A-ui` is the A-UI theme
+      # branch on top of it; switch revision if that theme is wanted.
+      revision: main
     - name: zmk-behavior-runtime-sensor-rotate
       import: true
     - name: zmk-module-ble-management
@@ -90,9 +102,6 @@ manifest:
       revision: v4.0
     - name: zmk-tog-io
       remote: a741725193
-      revision: main
-    - name: prospector-zmk-module
-      remote: tokyo2006
       revision: main
   self:
     path: config

@@ -1,0 +1,26 @@
+/*
+ * Velvet - encoder / sensor definition shared by the receiver and both
+ * keyboard halves.
+ *
+ * Only the left half enables the EC11. The right half and the receiver keep
+ * it disabled but still expose the sensor node, so the same keymap (which has
+ * sensor-bindings on every layer) compiles for all three firmware images.
+ */
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+	left_encoder: encoder_left {
+		compatible = "alps,ec11";
+		label = "LEFT_ENCODER";
+		resolution = <4>;
+		steps = <40>;
+		a-gpios = <&gpio0 11 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+		b-gpios = <&gpio1 0 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+		status = "disabled";
+	};
+
+	sensors: sensors {
+		compatible = "zmk,keymap-sensors";
+		sensors = <&left_encoder>;
+	};
+};

@@ -2,12 +2,13 @@ file_format: "1"
 id: velvet
 name: Velvet
 type: shield
-url:
+url: https://github.com/a741725193/zmk-config-elashvelvet
 requires:
   - pro_micro
 features:
   - keys
   - pointing
 siblings:
+  - velvet_dongle
   - velvet_peripheral_left
   - velvet_peripheral_right

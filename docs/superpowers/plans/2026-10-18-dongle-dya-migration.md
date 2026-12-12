@@ -1,5 +1,9 @@
 # Dongle DYA Studio 迁移 + Prospector/TPS/RGB 实施计划
 
+> **历史文档**：接收器现在引用 ZMK-DONGLE-LCD 模块的 `dongle-lcd` shield，
+> Prospector / 本地 TPS / 本地 RGB 已不再使用。当前架构见
+> [../../dongle-lcd.md](../../dongle-lcd.md)。
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** 把 `dongle` 分支迁移到 ZMK 4.1 + cormoran DYA fork（Level 2），并给 dongle 新增 Prospector 屏（自定义引脚）、TPS 触控板（自定义引脚）、WS2812 电量 RGB 灯。

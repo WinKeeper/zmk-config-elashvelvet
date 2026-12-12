@@ -1,5 +1,8 @@
 # Dongle DYA Studio 迁移 + Prospector / TPS / RGB 设计
 
+> **历史文档**：接收器现在引用 ZMK-DONGLE-LCD 模块的 `dongle-lcd` shield。
+> 当前架构见 [../../dongle-lcd.md](../../dongle-lcd.md)。
+
 日期：2026-10-18
 分支：`dongle`
 
