@@ -41,12 +41,18 @@ Velvet 现在由 **一个接收器 + 左右两个键盘半体** 组成：
 
 | artifact | board | shield | 说明 |
 |---|---|---|---|
-| `velvet_dongle` | `eyelash_nano` | `velvet_dongle dongle-lcd` | 接收器，带 Studio USB RPC |
+| `velvet_dongle_operator` | `eyelash_nano` | `velvet_dongle dongle-lcd` | 接收器，Operator 主题（模块默认） |
+| `velvet_dongle_v3` | `eyelash_nano` | `velvet_dongle dongle-lcd` | 接收器，V3 主题（Morandi + 亮黄，亮度 100） |
+| `velvet_dongle_a` | `eyelash_nano` | `velvet_dongle dongle-lcd` | 接收器，A 主题（工业风，亮度 100） |
 | `velvet_peripheral_left` | `eyelash_nano` | `velvet_peripheral_left` | 左半体（EC11） |
 | `velvet_peripheral_right` | `eyelash_nano` | `velvet_peripheral_right` | 右半体（轨迹球） |
 | `settings_reset` | `eyelash_nano` | `settings_reset` | 清空配对/设置 |
 
 shield 顺序很重要：`velvet_dongle` 在前，`dongle-lcd` 在后；后者提供 receiver 硬件与 UI。
+
+主题是**编译期 Kconfig 选择**（`CONFIG_ZMK_DONGLE_LCD_UI_THEME_OPERATOR/V3/A`），
+模块仓库自己的 `build.yaml` 只用于它的独立编译测试，不会被本仓库使用。
+所以每个主题都必须在**本仓库**的 `build.yaml` 里各写一条矩阵项，否则只会产出默认主题。
 
 ## 3. west.yml 引用
 

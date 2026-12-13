@@ -13,24 +13,48 @@
 #
 # Velvet is a split keyboard with a dedicated receiver (dongle):
 #
-#   velvet_dongle        split central, USB + BLE, portrait LCD (receiver)
+#   velvet_dongle_operator / _v3 / _a
+#                        split central, USB + BLE, portrait LCD (receiver)
 #   velvet_peripheral_left / _right
 #                        keyboard halves, no USB, no display
 #
 # The receiver hardware, display and UI come from the ZMK-DONGLE-LCD module's
 # `dongle-lcd` shield, so `velvet_dongle` stays a keyboard-only definition.
+#
+# The module's three portrait UI themes are a compile-time Kconfig choice
+# (CONFIG_ZMK_DONGLE_LCD_UI_THEME_*). The module's own build.yaml is NOT used
+# by this repository, so every theme needs its own entry here.
 ---
 include:
+  # Receiver, Operator theme (module default)
   - board: eyelash_nano
     shield: velvet_dongle dongle-lcd
     snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n
-    artifact-name: velvet_dongle
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_UI_THEME_OPERATOR=y
+    artifact-name: velvet_dongle_operator
+
+  # Receiver, V3 theme (Morandi + bright yellow)
+  - board: eyelash_nano
+    shield: velvet_dongle dongle-lcd
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_UI_THEME_V3=y -DCONFIG_ZMK_DONGLE_LCD_BRIGHTNESS=100
+    artifact-name: velvet_dongle_v3
+
+  # Receiver, A theme (industrial)
+  - board: eyelash_nano
+    shield: velvet_dongle dongle-lcd
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_UI_THEME_A=y -DCONFIG_ZMK_DONGLE_LCD_BRIGHTNESS=100
+    artifact-name: velvet_dongle_a
+
+  # Keyboard halves
   - board: eyelash_nano
     shield: velvet_peripheral_left
     artifact-name: velvet_peripheral_left
   - board: eyelash_nano
     shield: velvet_peripheral_right
     artifact-name: velvet_peripheral_right
+
+  # Settings reset
   - board: eyelash_nano
     shield: settings_reset
