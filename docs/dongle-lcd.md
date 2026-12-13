@@ -111,6 +111,26 @@ CONFIG_ZMK_DONGLE_LCD_USER_NAME="VELVET"
 UI 里 `ZMK_BLE_PROFILE_COUNT == CONFIG_ZMK_DONGLE_LCD_PROFILE_COUNT` 有编译期断言：
 2 个半体 + 7 个 bond 槽位 → 5 个 profile。改半体数量时只需改 `CONFIG_ZMK_SPLIT_BLE_CENTRAL_PERIPHERALS`。
 
+### 休眠策略
+
+| 固件 | 配置位置 | 设置 |
+|---|---|---|
+| 左半体 | `velvet_peripheral_left.conf` | `CONFIG_ZMK_SLEEP=y`、`CONFIG_ZMK_IDLE_SLEEP_TIMEOUT=7200000` |
+| 右半体 | `velvet_peripheral_right.conf` | 同上 |
+| 接收器 | `velvet_dongle.conf`（`dongle-lcd` 也设了） | `CONFIG_ZMK_SLEEP=n` |
+
+- 2 小时 = `2 × 60 × 60 × 1000 = 7200000` ms。ZMK 每秒检查一次无操作时间，
+  到时调用 `sys_poweroff()` 进入深度休眠。
+- 左右半体的 `kscan0` 带 `wakeup-source`（`velvet.dtsi`），任意按键都能唤醒；
+  **轨迹球移动、编码器转动不能**唤醒深度休眠。
+- 接收器永不休眠，保持两条 split 链路和 USB/BLE 输出。屏幕 5 分钟无操作只是熄屏
+  （`CONFIG_ZMK_DONGLE_LCD_DISPLAY_IDLE` + `CONFIG_ZMK_DONGLE_LCD_IDLE_TIMEOUT_MS`），
+  不是系统休眠。
+- **不要**把 `CONFIG_ZMK_SLEEP` / `CONFIG_ZMK_IDLE_SLEEP_TIMEOUT` 写进 `config/velvet.conf`：
+  该文件会同时作用于三个固件（包括接收器）。
+- 如果 flash 里已经保存过 `activity/s`（例如通过 RPC 改过休眠时间），
+  保存值会覆盖编译值；刷一次 `settings_reset` 可恢复成编译时的 2 小时。
+
 ## 6. 接收器硬件接线（模块定义）
 
 | 信号 | 引脚 |
