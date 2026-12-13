@@ -13,10 +13,11 @@ Velvet 现在由 **一个接收器 + 左右两个键盘半体** 组成：
 ```
 
 - **接收器** 负责 split central、USB / BLE 输出、ST7789 屏幕、portrait 状态屏、电池/连接 RGB、ZMK Studio。
-- **左右半体** 只负责采集：矩阵按键、左半 EC11 编码器、右半 PMW3610 轨迹球。
+- **左右半体** 负责采集矩阵按键、左半 EC11 编码器、右半 PMW3610 轨迹球，并在各自的
+  **nice!view**（Sharp 160×68）上运行 **ZMK-HUD** 状态屏。
 - 轨迹球事件由右半体通过 `zmk,input-split` 中继到接收器，由接收器发送鼠标报告。
 
-接收器的硬件与 UI 定义 **全部来自** [ZMK-DONGLE-LCD](https://github.com/a741725193/ZMK-DONGLE-LCD) 模块的 `dongle-lcd` shield。本仓库只保留键盘侧定义。
+接收器的硬件与 UI 定义 **全部来自** [ZMK-DONGLE-LCD](https://github.com/a741725193/ZMK-DONGLE-LCD) 模块的 `dongle-lcd` shield；半体屏幕使用 ZMK 的 `nice_view` shield + [zmk-hud](https://github.com/a741725193/zmk-hud)。本仓库负责键盘侧定义与 nice!view 引脚。
 
 ## 1. 责任划分
 
@@ -34,6 +35,8 @@ Velvet 现在由 **一个接收器 + 左右两个键盘半体** 组成：
 | 左半 EC11 编码器 / `sensors` | 本仓库 |
 | keymap、层名（`display-name`） | 本仓库 |
 | 左右半体矩阵、轨迹球 SPI | 本仓库 |
+| 半体 nice!view 面板（160×68、SPI0） | 本仓库引脚 + ZMK `nice_view` shield |
+| 半体状态屏 UI | zmk-hud 模块（`CONFIG_ZMK_HUD`） |
 
 ## 2. 构建矩阵
 
@@ -44,8 +47,8 @@ Velvet 现在由 **一个接收器 + 左右两个键盘半体** 组成：
 | `velvet_dongle_operator` | `eyelash_nano` | `velvet_dongle dongle-lcd` | 接收器，Operator 主题（模块默认） |
 | `velvet_dongle_v3` | `eyelash_nano` | `velvet_dongle dongle-lcd` | 接收器，V3 主题（Morandi + 亮黄，亮度 100） |
 | `velvet_dongle_a` | `eyelash_nano` | `velvet_dongle dongle-lcd` | 接收器，A 主题（工业风，亮度 100） |
-| `velvet_peripheral_left` | `eyelash_nano` | `velvet_peripheral_left` | 左半体（EC11） |
-| `velvet_peripheral_right` | `eyelash_nano` | `velvet_peripheral_right` | 右半体（轨迹球） |
+| `velvet_peripheral_left` | `eyelash_nano` | `velvet_peripheral_left nice_view` | 左半体（EC11 + nice!view/ZMK-HUD） |
+| `velvet_peripheral_right` | `eyelash_nano` | `velvet_peripheral_right nice_view` | 右半体（轨迹球 + nice!view/ZMK-HUD） |
 | `settings_reset` | `eyelash_nano` | `settings_reset` | 清空配对/设置 |
 
 shield 顺序很重要：`velvet_dongle` 在前，`dongle-lcd` 在后；后者提供 receiver 硬件与 UI。
@@ -53,6 +56,27 @@ shield 顺序很重要：`velvet_dongle` 在前，`dongle-lcd` 在后；后者�
 主题是**编译期 Kconfig 选择**（`CONFIG_ZMK_DONGLE_LCD_UI_THEME_OPERATOR/V3/A`），
 模块仓库自己的 `build.yaml` 只用于它的独立编译测试，不会被本仓库使用。
 所以每个主题都必须在**本仓库**的 `build.yaml` 里各写一条矩阵项，否则只会产出默认主题。
+
+### 半体屏幕（nice!view + ZMK-HUD）
+
+半体不使用接收器的 ST7789，而是各自一块 nice!view（Sharp memory LCD，160×68）：
+
+| 信号 | 引脚 |
+|---|---|
+| SCK | P0.20 |
+| MOSI | P0.17 |
+| MISO | P0.25（ls0xx 不使用，PCB 上有走线） |
+| CS | P0.06（active high） |
+
+- 引脚定义在 `boards/shields/velvet/velvet.dtsi` 的 `nice_view_spi` 节点。
+- ZMK 的 `nice_view` shield 提供 `ls0xx` 节点和驱动；**ZMK-HUD**（`config/west.yml` 的
+  `a741725193/zmk-hud`）只替换状态屏，不改屏幕硬件。
+- 配置在 `velvet_peripheral_{left,right}.conf`：
+  `CONFIG_ZMK_HUD=y`、`STATUS_SCREEN_CUSTOM=y`、`BUILT_IN=n`、
+  `NICE_VIEW_WIDGET_STATUS=n`、LVGL 内存池 20 KiB。
+- 两个半体都是 peripheral，HUD 显示外设版界面（电量 + LINK/NO LINK + `VELVET` 文字）。
+
+接收器的 ST7789 与半体的 nice!view 是**两套完全独立的硬件和驱动**，互不影响。
 
 ## 3. west.yml 引用
 

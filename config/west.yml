@@ -70,6 +70,13 @@ manifest:
       # count derived from the half count). `TEST-A-ui` is the A-UI theme
       # branch on top of it; switch revision if that theme is wanted.
       revision: main
+    # ---- Keyboard half display: nice!view + HUD status screen ----
+    # zmk-hud only replaces zmk_display_status_screen(); the nice_view shield
+    # still provides the Sharp panel and the ls0xx driver. Enabled per half in
+    # velvet_peripheral_{left,right}.conf.
+    - name: zmk-hud
+      remote: a741725193
+      revision: main
     - name: zmk-behavior-runtime-sensor-rotate
       import: true
     - name: zmk-module-ble-management

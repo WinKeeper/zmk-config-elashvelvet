@@ -14,12 +14,14 @@
 # Velvet is a split keyboard with a dedicated receiver (dongle):
 #
 #   velvet_dongle_operator / _v3 / _a
-#                        split central, USB + BLE, portrait LCD (receiver)
+#                        split central, USB + BLE, ST7789 LCD (receiver)
 #   velvet_peripheral_left / _right
-#                        keyboard halves, no USB, no display
+#                        keyboard halves, no USB, nice!view + ZMK-HUD
 #
-# The receiver hardware, display and UI come from the ZMK-DONGLE-LCD module's
+# The receiver hardware, LCD and UI come from the ZMK-DONGLE-LCD module's
 # `dongle-lcd` shield, so `velvet_dongle` stays a keyboard-only definition.
+# The halves use ZMK's `nice_view` shield (Sharp memory LCD) plus the
+# a741725193/zmk-hud status screen.
 #
 # The module's three portrait UI themes are a compile-time Kconfig choice
 # (CONFIG_ZMK_DONGLE_LCD_UI_THEME_*). The module's own build.yaml is NOT used
@@ -47,12 +49,12 @@ include:
     cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_UI_THEME_A=y -DCONFIG_ZMK_DONGLE_LCD_BRIGHTNESS=100
     artifact-name: velvet_dongle_a
 
-  # Keyboard halves
+  # Keyboard halves: nice!view (Sharp memory LCD) + zmk-hud status screen
   - board: eyelash_nano
-    shield: velvet_peripheral_left
+    shield: velvet_peripheral_left nice_view
     artifact-name: velvet_peripheral_left
   - board: eyelash_nano
-    shield: velvet_peripheral_right
+    shield: velvet_peripheral_right nice_view
     artifact-name: velvet_peripheral_right
 
   # Settings reset
