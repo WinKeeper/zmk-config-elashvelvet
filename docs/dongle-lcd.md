@@ -37,6 +37,7 @@ Velvet 现在由 **一个接收器 + 左右两个键盘半体** 组成：
 | 左右半体矩阵、轨迹球 SPI | 本仓库 |
 | 半体 nice!view 面板（160×68、SPI0） | 本仓库引脚 + ZMK `nice_view` shield |
 | 半体状态屏 UI | zmk-hud 模块（`CONFIG_ZMK_HUD`） |
+| 半体 PWM 背光（P1.13） | 本仓库（`CONFIG_ZMK_BACKLIGHT`） |
 
 ## 2. 构建矩阵
 
@@ -75,6 +76,15 @@ shield 顺序很重要：`velvet_dongle` 在前，`dongle-lcd` 在后；后者�
   `CONFIG_ZMK_HUD=y`、`STATUS_SCREEN_CUSTOM=y`、`BUILT_IN=n`、
   `NICE_VIEW_WIDGET_STATUS=n`、LVGL 内存池 20 KiB。
 - 两个半体都是 peripheral，HUD 显示外设版界面（电量 + LINK/NO LINK + `VELVET` 文字）。
+
+半体另有一个 PWM 背光 LED（P1.13，PWM0 通道 1），只在左右半体定义：
+
+- DT：`backlight: pwmleds` + `chosen zmk,backlight`，以及 `&pwm0`（`velvet.dtsi`）。
+- Kconfig：`velvet_peripheral_{left,right}.conf` 里 `CONFIG_ZMK_BACKLIGHT=y`，
+  开机亮度 100、开机常亮、空闲不自动关闭；`Kconfig.defconfig` 打开
+  `PWM` / `LED_PWM`。
+- 接收器不启用键盘背光（`dongle-lcd` 也是 `CONFIG_ZMK_BACKLIGHT=n`）；
+  接收器屏幕的亮度是 ST7789 的 `disp_bl`，与这个背光 LED 无关。
 
 接收器的 ST7789 与半体的 nice!view 是**两套完全独立的硬件和驱动**，互不影响。
 
