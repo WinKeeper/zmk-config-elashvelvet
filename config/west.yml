@@ -87,6 +87,10 @@ manifest:
     - name: zmk-feature-runtime-combo
       import: true
     - name: zmk-feature-kscan-diagnostics
+    # ---- nice!view status screen UI ----
+    - name: zmk-hud
+      remote: a741725193
+      revision: main
     # ---- third-party helpers still needed by this firmware ----
     - name: mario-peripheral-animation
       remote: gpeye
