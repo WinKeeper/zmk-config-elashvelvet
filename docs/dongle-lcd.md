@@ -127,7 +127,9 @@ UI 里 `ZMK_BLE_PROFILE_COUNT == CONFIG_ZMK_DONGLE_LCD_PROFILE_COUNT` 有编译�
   （`CONFIG_ZMK_DONGLE_LCD_DISPLAY_IDLE` + `CONFIG_ZMK_DONGLE_LCD_IDLE_TIMEOUT_MS`），
   不是系统休眠。
 - **不要**把 `CONFIG_ZMK_SLEEP` / `CONFIG_ZMK_IDLE_SLEEP_TIMEOUT` 写进 `config/velvet.conf`：
-  该文件会同时作用于三个固件（包括接收器）。
+  该文件会同时作用于三个固件（包括接收器）。而且它在 Zephyr 的 Kconfig 合并顺序里
+  排在 shield conf 之后（`BOARD_DEFCONFIG → CONF_FILE → shield_conf_files → EXTRA_CONF_FILE`），
+  **会覆盖** `velvet_dongle.conf` / `dongle-lcd.conf` 里的 `CONFIG_ZMK_SLEEP=n`。
 - 如果 flash 里已经保存过 `activity/s`（例如通过 RPC 改过休眠时间），
   保存值会覆盖编译值；刷一次 `settings_reset` 可恢复成编译时的 2 小时。
 
