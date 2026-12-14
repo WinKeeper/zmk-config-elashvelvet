@@ -54,7 +54,7 @@ layers:
   - {t: '$$mdi:keyboard-return$$', type: enter}
   - {type: none}
   - {type: none}
-  - {t: Esc, h: '$$mdi:apple-keyboard-option$$'}
+  - $$mdi:apple-keyboard-option$$
   - {t: '$$mdi:keyboard-space$$', h: Symbols}
   - {t: '$$mdi:keyboard-return$$', h: Functions}
   - $$mdi:keyboard-space$$
@@ -63,7 +63,6 @@ layers:
   - {type: none}
   - {type: none}
   Mouse:
-  - Esc
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -81,6 +80,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
+  - '&scroll_up MOVE_Y(14)'
   - '&mkp RCLK'
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -95,18 +95,18 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - '&mkp MCLK'
-  - $$mdi:backspace-reverse$$
-  - $$mdi:apple-keyboard-option$$
-  - $$mdi:apple-keyboard-shift$$
-  - $$mdi:apple-keyboard-control$$
-  - '&scroll_up MOVE_Y(14)'
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - '&scroll_down MOVE_Y(-14)'
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - Symbols
-  - Navigation
-  - {t: ▽, type: trans}
   - '&mkp LCLK'
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -137,12 +137,12 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - Esc
+  - {t: ▽, type: trans}
   - '!'
   - '@'
   - '{'
   - '}'
-  - '|'
+  - '&scroll_up MOVE_Y(14)'
   - {t: ▽, type: trans}
   - {t: \, s: '|'}
   - {t: '7', s: '&'}
@@ -150,7 +150,7 @@ layers:
   - {t: '9', s: (}
   - KP SLASH
   - KP ASTERISK
-  - $$mdi:apple-keyboard-caps$$
+  - {t: ▽, type: trans}
   - '#'
   - $
   - (
@@ -163,12 +163,12 @@ layers:
   - {t: '6', s: ^}
   - .
   - KP COMMA
-  - KP NUMLOCK
+  - {t: ▽, type: trans}
   - '%'
   - {t: '6', s: ^}
-  - {t: '[', s: '{', type: held alternate}
+  - {t: '[', s: '{'}
   - {t: ']', s: '}'}
-  - '~'
+  - '&scroll_down MOVE_Y(-14)'
   - {t: ▽, type: trans}
   - $$mdi:backspace-reverse$$
   - {t: '1', s: '!'}
@@ -199,7 +199,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - Esc
+  - {t: ▽, type: trans}
   - {type: none}
   - Home
   - $$mdi:arrow-up$$
@@ -212,12 +212,11 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - $$mdi:apple-keyboard-caps$$
+  - {t: ▽, type: trans}
   - APPLICATION
   - $$mdi:arrow-left$$
   - $$mdi:arrow-down$$
   - $$mdi:arrow-right$$
-  - '&scroll_down MOVE_Y(-14)'
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -225,12 +224,13 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - KP NUMLOCK
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - {type: none}
   - MUTE
   - VOL DN
-  - {t: VOL UP, type: held alternate}
-  - {type: none}
+  - VOL UP
+  - '&scroll_down MOVE_Y(-14)'
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -249,31 +249,31 @@ layers:
   - {type: none}
   - {type: none}
   Functions:
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
   - F1
   - F2
   - F3
   - F4
   - F5
   - F6
-  - {t: ▽, type: trans}
   - F7
   - F8
   - F9
   - F10
   - F11
   - F12
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
