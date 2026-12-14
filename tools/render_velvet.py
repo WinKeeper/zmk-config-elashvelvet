@@ -43,6 +43,7 @@ COMBO_DARK = "#1e40af"
 KEY = 96                 # px per 100 layout units
 MARGIN = 18
 TITLE_H = 38
+KEY_Y_PAD = TITLE_H + 8  # keys start below the section title bar
 SECTION_PAD = 22
 
 MOD_TEXT = {
@@ -375,10 +376,14 @@ def numbered_section(keys, width):
     x_max = max((k["x"] + k["w"]) for k in keys) * KEY / 100.0
     y_max = max((k["y"] + k["h"]) for k in keys) * KEY / 100.0
     board_w, board_h = x_max, y_max + 30
-    p = [title_bar(0, width, "НУМЕРАЦИЯ КЛАВИШ (ZMK key positions)", "#0f766e")]
-    for i, k in enumerate(keys):
-        p.append(draw_number_key(k, i))
-    return "".join(p), TITLE_H + board_h + MARGIN
+    body = [draw_number_key(k, i) for i, k in enumerate(keys)]
+    p = [
+        title_bar(0, width, "НУМЕРАЦИЯ КЛАВИШ (ZMK key positions)", "#0f766e"),
+        f'<g transform="translate(0,{KEY_Y_PAD})">',
+        "".join(body),
+        "</g>",
+    ]
+    return "".join(p), KEY_Y_PAD + board_h + MARGIN
 
 
 def combos_section(keys, combos, beh_names, layer_names, width):
@@ -395,7 +400,10 @@ def combos_section(keys, combos, beh_names, layer_names, width):
             return "R"
         return "C"
 
-    p = [title_bar(0, width, "КОМБО", COMBO_COLOR)]
+    p = [
+        title_bar(0, width, "КОМБО", COMBO_COLOR),
+        f'<g transform="translate(0,{KEY_Y_PAD})">',
+    ]
     for k in keys:
         p.append(draw_key(k, EMPTY_KEY_FILL, EMPTY_KEY_STROKE, 1))
 
@@ -469,7 +477,8 @@ def combos_section(keys, combos, beh_names, layer_names, width):
             )
             p.append(text(center_x, cy_ + 3.5 * KEY / 80.0, lbl, 9, "700", "#ffffff"))
 
-    combo_h = TITLE_H + board_h + MARGIN + (
+    p.append("</g>")
+    combo_h = KEY_Y_PAD + board_h + MARGIN + (
         len(cross) * 26 * KEY / 80.0 + 12 if cross else 0
     )
     return "".join(p), combo_h
@@ -482,11 +491,13 @@ def layer_section(keys, idx, name, toks, beh_names, layer_names, width):
     p = [
         title_bar(
             0, width, f"СЛОЙ {idx}  {name}", LAYER_TITLES.get(idx, "#1f2937")
-        )
+        ),
+        f'<g transform="translate(0,{KEY_Y_PAD})">',
     ]
     for k, (beh, args) in zip(keys, toks):
         p.append(draw_binding(k, beh, args, beh_names, layer_names))
-    return "".join(p), TITLE_H + board_h + MARGIN
+    p.append("</g>")
+    return "".join(p), KEY_Y_PAD + board_h + MARGIN
 
 
 def write_svg(path, width, sections):
