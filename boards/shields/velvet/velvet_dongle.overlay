@@ -1,0 +1,40 @@
+/*
+ * Velvet receiver (dongle) - keyboard-side definition.
+ *
+ * The receiver is the split central: it has no matrix, no encoder and no
+ * nice!view. It owns the USB/BLE link, ZMK Studio and the mouse HID output.
+ * The Prospector display (when used) comes from prospector_adapter.
+ */
+#include <dt-bindings/zmk/input_transform.h>
+#include <input/processors.dtsi>
+#include <input/processors/runtime-input-processor.dtsi>
+#include "velvet-common.dtsi"
+#include "split_input_common.dtsi"
+
+/ {
+	chosen {
+		zmk,kscan = &mock_kscan;
+	};
+
+	/* The dongle has no key switches. */
+	mock_kscan: kscan_1 {
+		compatible = "zmk,kscan-mock";
+		columns = <0>;
+		rows = <0>;
+		events = <0>;
+	};
+
+	/* Trackball input relayed from the right half. */
+	trackball_listener: trackball_listener {
+		compatible = "zmk,input-listener";
+		device = <&trackball_split>;
+		input-processors = <&mouse_runtime_input_processor>;
+
+		scroller {
+			layers = <5>;
+			input-processors =
+				<&zip_xy_to_scroll_mapper &scroll_runtime_input_processor>,
+				<&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>;
+		};
+	};
+};

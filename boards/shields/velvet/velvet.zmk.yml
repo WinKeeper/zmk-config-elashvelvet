@@ -13,5 +13,6 @@ outputs:
   - usb
   - ble
 siblings:
+  - velvet_dongle
   - velvet_left
   - velvet_right

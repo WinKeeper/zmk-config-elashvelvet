@@ -1,12 +1,49 @@
+# Velvet build matrix
+#
+# Three firmware roles:
+#   dongle  - split central, USB/BLE to the host, ZMK Studio, mouse HID
+#   left    - peripheral: matrix + EC11 encoder + nice!view HUD + backlight
+#   right   - peripheral: matrix + PMW3610 trackball + nice!view HUD + backlight
+#
+# The dongle can be:
+#   * Prospector (XIAO nRF52840 + round ST7789) -> velvet_dongle prospector_adapter
+#   * plain XIAO nRF52840                       -> velvet_dongle
+#   * plain nice!nano v2                        -> velvet_dongle
 ---
 include:
+  # Prospector dongle (XIAO nRF52840 + 1.69" round ST7789)
+  - board: xiao_ble//zmk
+    shield: velvet_dongle prospector_adapter
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n
+    artifact-name: velvet_dongle_prospector
+
+  # Plain XIAO nRF52840 dongle (no display)
+  - board: xiao_ble//zmk
+    shield: velvet_dongle
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n
+    artifact-name: velvet_dongle_xiao
+
+  # Plain nice!nano v2 dongle (no display)
+  - board: nice_nano//zmk
+    shield: velvet_dongle
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n
+    artifact-name: velvet_dongle_nice_nano
+
+  # Keyboard halves
   - board: nice_nano//zmk
     shield: velvet_left nice_view
     artifact-name: velvet_left
   - board: nice_nano//zmk
     shield: velvet_right nice_view
-    snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n
     artifact-name: velvet_right
+
+  # Settings reset
   - board: nice_nano//zmk
     shield: settings_reset
+    artifact-name: settings_reset_nice_nano
+  - board: xiao_ble//zmk
+    shield: settings_reset
+    artifact-name: settings_reset_xiao

@@ -1,0 +1,19 @@
+/*
+ * Velvet - trackball split-input source.
+ *
+ * Included by the right half (which owns the PMW3610) and by the dongle
+ * (which receives the input stream and emits the mouse HID reports).
+ * The right half only binds &trackball_split to the sensor; the dongle
+ * adds the actual input listener in velvet_dongle.overlay.
+ */
+/ {
+	split_inputs {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		trackball_split: trackball_split@0 {
+			compatible = "zmk,input-split";
+			reg = <0>;
+		};
+	};
+};

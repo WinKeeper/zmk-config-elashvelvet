@@ -16,6 +16,8 @@ manifest:
       url-base: https://github.com/GPeye
     - name: a741725193
       url-base: https://github.com/a741725193
+    - name: tokyo2006
+      url-base: https://github.com/tokyo2006
   projects:
     - name: zmk
       remote: cormoran
@@ -86,4 +88,10 @@ manifest:
     # ---- custom nice!view HUD ----
     - name: zmk-hud
       remote: a741725193
+      revision: main
+    # ---- Prospector dongle display (XIAO nRF52840 + round ST7789) ----
+    # Zephyr 4.1-compatible fork; the original carrefinho module targets the
+    # older ZMK. Use `prospector_adapter` on the dongle target only.
+    - name: prospector-zmk-module
+      remote: tokyo2006
       revision: main
