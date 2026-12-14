@@ -288,7 +288,7 @@
         };
 
         combo_thumb_enter {
-            key-positions = <52 57>;
+            key-positions = <54 57>;
             timeout-ms = <100>;
             bindings = <&kp RET>;
         };
@@ -354,7 +354,7 @@
         };
 
         combo_bootloader {
-            key-positions = <51 57>;
+            key-positions = <53 57>;
             timeout-ms = <50>;
             layers = <0>;
             require-prior-idle-ms = <2000>;
@@ -379,10 +379,10 @@
             display-name = "Base";
             bindings = <
         &kp ESC &kp N1 &kp N2 &kp N3 &kp N4 &kp N5 &kp N6 &kp N7 &kp N8 &kp N9 &kp N0 &kp BSPC
-        &kp TAB &kp Q &kp W &kp E &kp R &kp T &mkp RCLK &kp Y &kp U &kp I &kp O &kp P &kp BSLH
-        &kp CAPS &mt LGUI A &mt LALT S &mt LCTRL D &mt LSHIFT F &td_g &mkp MCLK &td_h &mt RSHIFT J &mt RCTRL K &mt RALT L &mt RGUI SEMI &kp SQT
-        &kp LSHIFT &kp Z &kp X &kp C &kp V &kp B &mkp LCLK &kp N &kp M &kp COMMA &kp PERIOD &kp SLASH &kp ENTER
-        &mt LALT ESCAPE &lt_spc 2 SPACE &lt_spc 4 RET &mo 1 &kp SPACE &kp SPACE &lt_spc 3 BSPC &kp DEL &kp MINUS &kp EQUAL
+        &kp TAB &kp Q &kp W &kp E &kp R &kp T &mkp RCLK &kp Y &kp U &kp I &kp O &kp P &kp LBKT
+        &kp LSHIFT &mt LGUI A &mt LALT S &mt LCTRL D &mt LSHIFT F &td_g &mkp MCLK &td_h &mt RSHIFT J &mt RCTRL K &mt RALT L &mt RGUI SEMI &kp SQT
+        &kp LCTRL &kp Z &kp X &kp C &kp V &kp B &mkp LCLK &kp N &kp M &kp COMMA &kp PERIOD &kp SLASH &kp ENTER
+        &none &none &mt LALT ESCAPE &lt_spc 2 SPACE &lt_spc 4 RET &kp SPACE &lt_spc 3 BSPC &kp DEL &none &none
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
@@ -390,11 +390,11 @@
         Mouse {
             display-name = "Mouse";
             bindings = <
-        &kp ESCAPE &trans &trans &trans &trans &scroll_up MOVE_Y(14) &trans &trans &trans &trans &trans &trans
-        &trans &kp DEL &kp LALT &kp LSHIFT &kp LCTRL &scroll_down MOVE_Y(-14) &mkp RCLK &mkp MB1 &mkp MB2 &mkp MB3 &trans &trans &trans
-        &trans &trans &trans &trans &trans &trans &mkp MCLK &trans &mkp MB1 &mkp MB2 &mkp MB3 &trans &trans
+        &kp ESCAPE &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+        &trans &trans &trans &trans &trans &trans &mkp RCLK &trans &trans &trans &trans &trans &trans
+        &trans &trans &trans &trans &trans &trans &mkp MCLK &kp DEL &kp LALT &kp LSHIFT &kp LCTRL &scroll_up MOVE_Y(14) &scroll_down MOVE_Y(-14)
         &trans &trans &trans &mo 2 &mo 3 &trans &mkp LCLK &trans &trans &trans &trans &trans &trans
-        &mkp MB1 &mkp MB2 &mkp MB3 &trans &trans &trans &trans &trans &trans &trans
+        &none &none &mkp MB1 &mkp MB2 &mkp MB3 &trans &trans &trans &none &none
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
@@ -406,7 +406,7 @@
         &kp ESCAPE &kp EXCL &kp AT &kp LBRC &kp RBRC &kp PIPE &trans &kp BSLH &kp N7 &kp N8 &kp N9 &kp KP_SLASH &kp KP_ASTERISK
         &kp CAPS &kp HASH &kp DOLLAR &kp LPAR &kp RPAR &kp GRAVE &trans &kp EQUAL &kp N4 &kp N5 &kp N6 &kp KP_DOT &kp KP_COMMA
         &kp KP_NUMLOCK &kp PRCNT &kp N6 &kp LBKT &kp RBKT &kp TILDE &trans &kp DEL &kp N1 &kp N2 &kp N3 &kp KP_PLUS &kp ESCAPE
-        &trans &trans &trans &trans &trans &trans &kp N0 &kp BSPC &trans &trans
+        &none &none &trans &trans &trans &trans &kp N0 &kp BSPC &none &none
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
@@ -418,7 +418,7 @@
         &kp ESCAPE &none &kp HOME &kp UP &kp END &scroll_up MOVE_Y(14) &trans &trans &trans &trans &trans &trans &trans
         &kp CAPS &kp K_APPLICATION &kp LEFT &kp DOWN &kp RIGHT &scroll_down MOVE_Y(-14) &trans &trans &trans &trans &trans &trans &trans
         &kp KP_NUMLOCK &none &kp K_MUTE &kp K_VOL_DN &kp K_VOL_UP &none &trans &trans &trans &trans &trans &trans &trans
-        &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+        &none &none &trans &trans &trans &trans &trans &trans &none &none
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
@@ -430,7 +430,7 @@
         &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 &kp F6 &trans &kp F7 &kp F8 &kp F9 &kp F10 &kp F11 &kp F12
         &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
         &trans &trans &trans &m0 &trans &trans &trans &trans &trans &trans &trans &kp PRINTSCREEN &trans
-        &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+        &none &none &trans &trans &trans &trans &trans &trans &none &none
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
@@ -442,7 +442,7 @@
         &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
         &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
         &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
-        &trans &trans &bootloader &trans &trans &trans &trans &bootloader &trans &trans
+        &none &none &bootloader &trans &trans &trans &trans &bootloader &none &none
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };

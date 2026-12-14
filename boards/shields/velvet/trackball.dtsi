@@ -44,14 +44,28 @@
 };
 
 / {
+    /* Charybdis-style auto mouse layer: moving the ball temporarily enables
+       layer 1 (Mouse). There is no dedicated MOUSE key on Base anymore. */
+    auto_mouse_layer: auto_mouse_layer {
+        compatible = "zmk,input-processor-temp-layer";
+        #input-processor-cells = <2>;
+        require-prior-idle-ms = <500>;
+    };
+
     trackball_listener {
         status = "okay";
         compatible = "zmk,input-listener";
         device = <&trackball>;
-        input-processors = <&mouse_runtime_input_processor>;
+
+        move {
+            layers = <0 1>;
+            input-processors = <&mouse_runtime_input_processor &auto_mouse_layer 1 1000>;
+        };
 
         scroller {
-            layers = <1>;
+            /* Charybdis uses the Functions layer for ball scrolling;
+               Mouse layer (1) stays pure pointer movement. */
+            layers = <4>;
             input-processors =
                 <&zip_xy_to_scroll_mapper &scroll_runtime_input_processor>,
                 <&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>;

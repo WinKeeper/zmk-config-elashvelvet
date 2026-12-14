@@ -335,8 +335,8 @@ def draw_binding(k, beh, args, beh_names, layer_names):
     top, bottom, color = label_for(beh, args, beh_names, layer_names)
     p = []
     if beh == "&none":
+        # deliberately blank: unassigned key
         p.append(rect(x, y, w, h, "#374151", "#1f2937", 1.5))
-        p.append(text(x + w / 2, y + h / 2 + 4, "NO", 10, "700", "#9ca3af"))
     elif beh == "&trans":
         p.append(rect(x, y, w, h, "#f9fafb", "#d1d5db", 1.5, dash="3,2"))
         p.append(text(x + w / 2, y + h / 2 + 5, "▽", 13, "400", "#9ca3af"))
