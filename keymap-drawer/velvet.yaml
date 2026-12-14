@@ -19,7 +19,7 @@ layers:
   - E
   - R
   - T
-  - '&mkp LCLK'
+  - '&mkp RCLK'
   - Y
   - U
   - I
@@ -32,7 +32,7 @@ layers:
   - {t: D, h: '$$mdi:apple-keyboard-control$$'}
   - {t: F, h: '$$mdi:apple-keyboard-shift$$'}
   - '&td_g'
-  - '&mkp RCLK'
+  - '&mkp MCLK'
   - '&td_h'
   - {t: J, h: '$$mdi:apple-keyboard-shift$$'}
   - {t: K, h: '$$mdi:apple-keyboard-control$$'}
@@ -45,7 +45,7 @@ layers:
   - C
   - V
   - B
-  - '&mkp MCLK'
+  - '&mkp LCLK'
   - N
   - M
   - {t: ',', s: <}
@@ -81,7 +81,7 @@ layers:
   - $$mdi:apple-keyboard-shift$$
   - $$mdi:apple-keyboard-control$$
   - '&scroll_down MOVE_Y(-14)'
-  - '&mkp MB1'
+  - '&mkp RCLK'
   - '&mkp MB1'
   - '&mkp MB2'
   - '&mkp MB3'
@@ -94,7 +94,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - '&mkp MB2'
+  - '&mkp MCLK'
   - {t: ▽, type: trans}
   - '&mkp MB1'
   - '&mkp MB2'
@@ -107,7 +107,7 @@ layers:
   - Symbols
   - Navigation
   - {t: ▽, type: trans}
-  - '&mkp MB3'
+  - '&mkp LCLK'
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
