@@ -216,6 +216,11 @@ def label_for(beh, args, beh_names, layer_names):
             return ("Ctl+" + short(kc[3:-1]), None, None)
         if kc.startswith("LG("):
             return ("Win+" + short(kc[3:-1]), None, None)
+        if kc.startswith("LS("):
+            inner = kc[3:-1]
+            if inner == "N7":
+                return ("?", None, None)
+            return ("Shift+" + short(inner), None, None)
         return (short(kc), None, None)
     if beh == "&mt":
         mod, kc = (args.split() + ["?"])[:2]

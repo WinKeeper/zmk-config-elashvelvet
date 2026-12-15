@@ -152,6 +152,12 @@ parse_config:
       tap: ""
       type: none
 
+    # Symbols / NumLock
+    "&kp LS(N7)":
+      tap: "?"
+    "&kp KP_NUMLOCK":
+      tap: "Num"
+
     # Numpad
     "&kp KP_PLUS":
       tap: "+"
