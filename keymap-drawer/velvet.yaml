@@ -57,9 +57,9 @@ layers:
   - $$mdi:apple-keyboard-option$$
   - {t: '$$mdi:keyboard-space$$', h: Symbols}
   - {t: '$$mdi:keyboard-return$$', h: Functions}
-  - $$mdi:keyboard-space$$
-  - {t: '$$mdi:backspace-outline$$', h: Navigation}
   - $$mdi:backspace-reverse$$
+  - {t: '$$mdi:backspace-outline$$', h: Navigation}
+  - {type: none}
   - {type: none}
   - {type: none}
   Mouse:
@@ -183,7 +183,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: '0', s: )}
-  - {t: '$$mdi:backspace-outline$$', type: backspace}
+  - {t: ▽, type: trans}
   - {type: none}
   - {type: none}
   Navigation:
@@ -369,7 +369,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - $$mdi:download-circle$$
+  - {t: ▽, type: trans}
   - {type: none}
   - {type: none}
 combos:
@@ -448,4 +448,7 @@ combos:
   l: [Base]
 - p: [53, 57]
   k: $$mdi:download-circle$$
+  l: [Base]
+- p: [13, 23]
+  k: Mouse
   l: [Base]

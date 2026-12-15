@@ -464,7 +464,7 @@ rect.held, rect.combo.held {
 </a></g>
 <g transform="translate(634, 308) rotate(-30.0)" class="key keypos-56">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
-<use href="#mdi:keyboard-space" xlink:href="#mdi:keyboard-space" x="-9" y="-9" height="18" width="18.0" class="key tap glyph mdi:keyboard-space"/>
+<use href="#mdi:backspace-reverse" xlink:href="#mdi:backspace-reverse" x="-9" y="-9" height="18" width="18.0" class="key tap glyph mdi:backspace-reverse"/>
 </g>
 <g transform="translate(692, 282) rotate(-15.0)" class="key keypos-57">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
@@ -472,9 +472,8 @@ rect.held, rect.combo.held {
 <a href="#Navigation">
 <text x="0" y="24" class="key hold layer-activator"><tspan style="font-size: 60%">Navigation</tspan></text>
 </a></g>
-<g transform="translate(756, 273)" class="key keypos-58">
-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
-<use href="#mdi:backspace-reverse" xlink:href="#mdi:backspace-reverse" x="-9" y="-9" height="18" width="18.0" class="key tap glyph mdi:backspace-reverse"/>
+<g transform="translate(756, 273)" class="key none keypos-58">
+<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key none"/>
 </g>
 <g transform="translate(840, 252)" class="key none keypos-59">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key none"/>
@@ -661,6 +660,13 @@ rect.held, rect.combo.held {
 <rect rx="6" ry="6" x="465" y="265" width="28" height="26" class="combo"/>
 <use href="#mdi:download-circle" xlink:href="#mdi:download-circle" x="470" y="269" height="18" width="18.0" class="combo tap glyph mdi:download-circle"/>
 </g>
+<g class="combo combopos-34">
+<path d="M518,119 l-415,0" class="combo"/>
+<path d="M518,119 l415,0" class="combo"/>
+<rect rx="6" ry="6" x="504" y="106" width="28" height="26" class="combo"/>
+<a href="#Mouse">
+<text x="518" y="119" class="combo tap layer-activator">Mouse</text>
+</a></g>
 </g>
 </g>
 <g transform="translate(30, 402)" class="layer-Mouse">
@@ -1305,9 +1311,9 @@ rect.held, rect.combo.held {
 <text x="0" y="0" class="key tap">0</text>
 <text x="0" y="-24" class="key shifted">)</text>
 </g>
-<g transform="translate(756, 273)" class="key backspace keypos-58">
-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key backspace"/>
-<use href="#mdi:backspace-outline" xlink:href="#mdi:backspace-outline" x="-9" y="-9" height="18" width="18.0" class="key backspace tap glyph mdi:backspace-outline"/>
+<g transform="translate(756, 273)" class="key trans keypos-58">
+<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans"/>
+<text x="0" y="0" class="key trans tap">▽</text>
 </g>
 <g transform="translate(840, 252)" class="key none keypos-59">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key none"/>
@@ -2443,9 +2449,9 @@ rect.held, rect.combo.held {
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans"/>
 <text x="0" y="0" class="key trans tap">▽</text>
 </g>
-<g transform="translate(756, 273)" class="key keypos-58">
-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
-<use href="#mdi:download-circle" xlink:href="#mdi:download-circle" x="-9" y="-9" height="18" width="18.0" class="key tap glyph mdi:download-circle"/>
+<g transform="translate(756, 273)" class="key trans keypos-58">
+<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans"/>
+<text x="0" y="0" class="key trans tap">▽</text>
 </g>
 <g transform="translate(840, 252)" class="key none keypos-59">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key none"/>
