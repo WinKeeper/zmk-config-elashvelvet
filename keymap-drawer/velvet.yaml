@@ -449,6 +449,3 @@ combos:
 - p: [53, 57]
   k: $$mdi:download-circle$$
   l: [Base]
-- p: [13, 23]
-  k: Mouse
-  l: [Base]

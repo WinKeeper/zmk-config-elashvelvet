@@ -660,13 +660,6 @@ rect.held, rect.combo.held {
 <rect rx="6" ry="6" x="465" y="265" width="28" height="26" class="combo"/>
 <use href="#mdi:download-circle" xlink:href="#mdi:download-circle" x="470" y="269" height="18" width="18.0" class="combo tap glyph mdi:download-circle"/>
 </g>
-<g class="combo combopos-34">
-<path d="M518,119 l-415,0" class="combo"/>
-<path d="M518,119 l415,0" class="combo"/>
-<rect rx="6" ry="6" x="504" y="106" width="28" height="26" class="combo"/>
-<a href="#Mouse">
-<text x="518" y="119" class="combo tap layer-activator">Mouse</text>
-</a></g>
 </g>
 </g>
 <g transform="translate(30, 402)" class="layer-Mouse">
