@@ -604,7 +604,7 @@ def legend_section(width):
         text(
             left_x,
             y + 26,
-            "В Game: 54 = Space, 55 = Enter, 57 = Bksp — обычные клавиши без удержания слоёв.",
+            "В Game: 54=Space, 55=Enter, 57=Bksp; A/S/D/F и J/K/L/; — обычные буквы без удержаний.",
             9,
             "600",
             "#93c5fd",
