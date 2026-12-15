@@ -12,7 +12,7 @@ layers:
   - {t: '8', s: '*'}
   - {t: '9', s: (}
   - {t: '0', s: )}
-  - Num
+  - {t: Game, h: to}
   - $$mdi:keyboard-tab$$
   - Q
   - W
@@ -181,9 +181,9 @@ layers:
   - {t: ▽, type: trans}
   - {type: held}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - {t: '$$mdi:backspace-outline$$', type: backspace}
   - {t: '0', s: )}
-  - {t: ▽, type: trans}
+  - $$mdi:backspace-reverse$$
   - {type: none}
   - {type: none}
   Navigation:
@@ -372,65 +372,153 @@ layers:
   - {t: ▽, type: trans}
   - {type: none}
   - {type: none}
+  Game:
+  - Esc
+  - {t: '1', s: '!'}
+  - {t: '2', s: '@'}
+  - {t: '3', s: '#'}
+  - {t: '4', s: $}
+  - {t: '5', s: '%'}
+  - {t: '6', s: ^}
+  - {t: '7', s: '&'}
+  - {t: '8', s: '*'}
+  - {t: '9', s: (}
+  - {t: '0', s: )}
+  - {t: Base, h: to}
+  - $$mdi:keyboard-tab$$
+  - Q
+  - W
+  - E
+  - R
+  - T
+  - '&mkp RCLK'
+  - Y
+  - U
+  - I
+  - O
+  - P
+  - {t: '[', s: '{'}
+  - $$mdi:apple-keyboard-shift$$
+  - {t: A, h: LGUI}
+  - {t: S, h: '$$mdi:apple-keyboard-option$$'}
+  - {t: D, h: '$$mdi:apple-keyboard-control$$'}
+  - {t: F, h: '$$mdi:apple-keyboard-shift$$'}
+  - G
+  - '&mkp MCLK'
+  - H
+  - {t: J, h: '$$mdi:apple-keyboard-shift$$'}
+  - {t: K, h: '$$mdi:apple-keyboard-control$$'}
+  - {t: L, h: '$$mdi:apple-keyboard-option$$'}
+  - {t: ;, h: RGUI, s: ':'}
+  - {t: '''', s: '"'}
+  - $$mdi:apple-keyboard-control$$
+  - Z
+  - X
+  - C
+  - V
+  - B
+  - '&mkp LCLK'
+  - N
+  - M
+  - {t: ',', s: <}
+  - {t: ., s: '>'}
+  - {t: /, s: '?'}
+  - '?'
+  - LGUI
+  - {type: none}
+  - $$mdi:apple-keyboard-option$$
+  - {t: '$$mdi:keyboard-space$$', h: Symbols}
+  - {t: '$$mdi:keyboard-return$$', h: Functions}
+  - $$mdi:backspace-reverse$$
+  - {t: '$$mdi:backspace-outline$$', h: Navigation}
+  - {type: none}
+  - {type: none}
+  - {type: none}
 combos:
 - p: [0, 11]
   k: $$mdi:download-circle$$
+  l: [Base]
 - p: [29, 33]
   k: (
+  l: [Base]
 - p: [28, 34]
   k: '{'
+  l: [Base]
 - p: [27, 35]
   k: {t: '[', s: '{'}
+  l: [Base]
 - p: [32, 33]
   k: +
+  l: [Base]
 - p: [33, 34]
   k: {t: '-', s: _}
+  l: [Base]
 - p: [34, 35]
   k: {t: ., s: '>'}
+  l: [Base]
 - p: [20, 21]
   k: {t: '=', s: +}
+  l: [Base]
 - p: [21, 22]
   k: ^
+  l: [Base]
 - p: [21, 33]
   k: {t: ;, s: ':'}
+  l: [Base]
 - p: [21, 35]
   k: '&'
+  l: [Base]
 - p: [33, 45]
   k: '*'
+  l: [Base]
 - p: [34, 46]
   k: {t: ',', s: <}
+  l: [Base]
 - p: [46, 47]
   k: _
+  l: [Base]
 - p: [14, 15]
   k: '@'
+  l: [Base]
 - p: [15, 16]
   k: '%'
+  l: [Base]
 - p: [15, 27]
   k: '!'
+  l: [Base]
 - p: [15, 29]
   k: ':'
+  l: [Base]
 - p: [27, 28]
   k: {t: '''', s: '"'}
+  l: [Base]
 - p: [28, 29]
   k: '"'
+  l: [Base]
 - p: [30, 32]
   k: Gui+$$mdi:keyboard-space$$
   l: [Base]
 - p: [28, 42]
   k: {t: \, s: '|'}
+  l: [Base]
 - p: [29, 43]
   k: '|'
   l: [Base]
 - p: [54, 57]
   k: {t: '$$mdi:keyboard-return$$', type: enter}
+  l: [Base, Game]
 - p: [42, 46]
   k: )
+  l: [Base]
 - p: [41, 47]
   k: '}'
+  l: [Base]
 - p: [40, 48]
   k: {t: ']', s: '}'}
+  l: [Base]
 - p: [47, 48]
   k: <
+  l: [Base]
 - p: [12, 16]
   k: '&studio_unlock'
   l: [Base]
