@@ -39,6 +39,17 @@ LAYER_TITLES = {
 }
 COMBO_COLOR = "#3b82f6"
 COMBO_DARK = "#1e40af"
+COMBO_SERVICE_COLOR = "#dc2626"
+COMBO_SERVICE_DARK = "#991b1b"
+SERVICE_COMBOS = {
+    "flash",
+    "combo_unlock",
+    "combo_ctrl_backspace",
+    "combo_sticky_functions",
+    "combo_reset_layer_left",
+    "combo_reset_layer_right",
+    "combo_bootloader",
+}
 
 KEY = 96                 # px per 100 layout units
 MARGIN = 18
@@ -142,7 +153,13 @@ def parse_keymap(path):
     cstart = src.find("combos {")
     cend = src.find("scroll_up_listener", cstart)
     if cstart != -1:
-        combo_body = src[cstart:cend if cend != -1 else len(src)]
+        compat = src.find('compatible = "zmk,combos";', cstart, cend if cend != -1 else len(src))
+        start = (
+            compat + len('compatible = "zmk,combos";')
+            if compat != -1
+            else cstart + len("combos {")
+        )
+        combo_body = src[start:cend if cend != -1 else len(src)]
         for m in re.finditer(r"^\s*(\w+) \{(.*?)^\s*\};", combo_body, re.S | re.M):
             name, body = m.groups()
             kp = re.search(r"key-positions = <([\d\s]+)>;", body)
@@ -416,6 +433,11 @@ def combos_section(keys, combos, beh_names, layer_names, width):
     for ci, (name, pos, binding) in enumerate(combos):
         if len(pos) != 2:
             continue
+        col, dark = (
+            (COMBO_SERVICE_COLOR, COMBO_SERVICE_DARK)
+            if name in SERVICE_COMBOS
+            else (COMBO_COLOR, COMBO_DARK)
+        )
         s1, s2 = side(pos[0]), side(pos[1])
         if {s1, s2} == {"L", "R"}:
             cross.append((name, pos, binding))
@@ -428,12 +450,12 @@ def combos_section(keys, combos, beh_names, layer_names, width):
         b = (c2[0] - dx / dist * off, c2[1] - dy / dist * off)
         p.append(
             f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" '
-            f'stroke="{COMBO_COLOR}" stroke-width="1.6" opacity="0.55"/>'
+            f'stroke="{col}" stroke-width="1.6" opacity="0.55"/>'
         )
         for c in (a, b):
             p.append(
-                f'<circle cx="{c[0]:.1f}" cy="{c[1]:.1f}" r="3.5" fill="{COMBO_COLOR}" '
-                f'stroke="{COMBO_DARK}" stroke-width="1"/>'
+                f'<circle cx="{c[0]:.1f}" cy="{c[1]:.1f}" r="3.5" fill="{col}" '
+                f'stroke="{dark}" stroke-width="1"/>'
             )
         beh, args = split_bindings(binding)[0]
         top, bottom, _ = label_for(beh, args, beh_names, layer_names)
@@ -446,7 +468,7 @@ def combos_section(keys, combos, beh_names, layer_names, width):
         bh = 16 * KEY / 80.0
         p.append(
             f'<rect x="{mx - lw / 2:.1f}" y="{my - bh / 2:.1f}" width="{lw:.1f}" height="{bh:.1f}" rx="3" '
-            f'fill="{COMBO_COLOR}" stroke="{COMBO_DARK}" stroke-width="1.2"/>'
+            f'fill="{col}" stroke="{dark}" stroke-width="1.2"/>'
         )
         p.append(text(mx, my + 3.5 * KEY / 80.0, lbl, 9, "700", "#ffffff"))
 
@@ -456,6 +478,11 @@ def combos_section(keys, combos, beh_names, layer_names, width):
         y0 = board_h + 8 * KEY / 80.0
         for k, (name, pos, binding) in enumerate(cross):
             cy_ = y0 + k * row_h
+            col, dark = (
+                (COMBO_SERVICE_COLOR, COMBO_SERVICE_DARK)
+                if name in SERVICE_COMBOS
+                else (COMBO_COLOR, COMBO_DARK)
+            )
             beh, args = split_bindings(binding)[0]
             top, bottom, _ = label_for(beh, args, beh_names, layer_names)
             lbl = top if not bottom else f"{top}/{bottom}"
@@ -465,20 +492,20 @@ def combos_section(keys, combos, beh_names, layer_names, width):
                 bx, by = key_bottom(keys[pp])
                 p.append(
                     f'<line x1="{bx:.1f}" y1="{by:.1f}" x2="{bx:.1f}" y2="{cy_:.1f}" '
-                    f'stroke="{COMBO_COLOR}" stroke-width="1.4" opacity="0.5"/>'
+                    f'stroke="{col}" stroke-width="1.4" opacity="0.5"/>'
                 )
                 tx = center_x - lw / 2 if bx < center_x else center_x + lw / 2
                 p.append(
                     f'<line x1="{bx:.1f}" y1="{cy_:.1f}" x2="{tx:.1f}" y2="{cy_:.1f}" '
-                    f'stroke="{COMBO_COLOR}" stroke-width="1.4" opacity="0.5"/>'
+                    f'stroke="{col}" stroke-width="1.4" opacity="0.5"/>'
                 )
                 p.append(
-                    f'<circle cx="{bx:.1f}" cy="{by:.1f}" r="3.5" fill="{COMBO_COLOR}" '
-                    f'stroke="{COMBO_DARK}" stroke-width="1"/>'
+                    f'<circle cx="{bx:.1f}" cy="{by:.1f}" r="3.5" fill="{col}" '
+                    f'stroke="{dark}" stroke-width="1"/>'
                 )
             p.append(
                 f'<rect x="{center_x - lw / 2:.1f}" y="{cy_ - bh / 2:.1f}" width="{lw:.1f}" '
-                f'height="{bh:.1f}" rx="3" fill="{COMBO_COLOR}" stroke="{COMBO_DARK}" stroke-width="1.2"/>'
+                f'height="{bh:.1f}" rx="3" fill="{col}" stroke="{dark}" stroke-width="1.2"/>'
             )
             p.append(text(center_x, cy_ + 3.5 * KEY / 80.0, lbl, 9, "700", "#ffffff"))
 
