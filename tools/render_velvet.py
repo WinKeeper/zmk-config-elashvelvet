@@ -36,6 +36,7 @@ LAYER_TITLES = {
     3: "#10b981",
     4: "#ec4899",
     5: "#f59e0b",
+    6: "#0ea5e9",
 }
 COMBO_COLOR = "#3b82f6"
 COMBO_DARK = "#1e40af"
@@ -72,6 +73,7 @@ MOD_COLORS = {
 LAYER_SHORT = {
     "Base": "Base", "Mouse": "Mouse", "Symbols": "Sym",
     "Navigation": "Nav", "Functions": "Fun", "Reset": "Rst",
+    "Game": "Game",
 }
 
 SHORT = {
@@ -90,7 +92,7 @@ SHORT = {
     "UP": "↑", "DOWN": "↓", "LEFT": "←", "RIGHT": "→",
     "KP_SLASH": "KP/", "KP_ASTERISK": "KP*", "KP_COMMA": "KP,", "KP_DOT": "KP.",
     "KP_MINUS": "KP-", "KP_PLUS": "KP+",
-    "LALT": "Alt", "LSHIFT": "Shift", "LGUI": "Win", "LCTRL": "Ctrl",
+    "LALT": "Alt", "LSHIFT": "Shift", "LGUI": "LWin", "LCTRL": "Ctrl",
     "RALT": "AltG", "RSHIFT": "Shift", "RGUI": "Win", "RCTRL": "Ctrl",
     "LCLK": "LMB", "RCLK": "RMB", "MCLK": "Wheel",
     "MB1": "LMB", "MB2": "RMB", "MB3": "Wheel",
@@ -563,13 +565,73 @@ def write_png(svg_path, png_path, width):
         pass
 
 
+def legend_section(width):
+    p = [title_bar(0, width, "ЛЕГЕНДА", "#475569")]
+    left_x = MARGIN + 4
+    right_x = width / 2 + 10
+    y = TITLE_H + 26
+    y2 = TITLE_H + 26
+
+    p.append(text(left_x, y, "Служебные комбо (красные)", 12, "700", "#fca5a5", "start"))
+    y += 22
+    combo_rows = [
+        ("flash", "Esc + TO Game (0+11) → bootloader"),
+        ("combo_unlock", "Tab + R (12+16) → ZMK Studio unlock"),
+        ("combo_ctrl_backspace", "[ + Shift (24+25) → Ctrl+Backspace"),
+        ("combo_sticky_functions", "C + V (41+42) → sticky-слой Functions"),
+        ("combo_reset_layer_left", "K + LCtrl (34+38) → слой Reset"),
+        ("combo_reset_layer_right", "Z + B (39+43) → слой Reset"),
+        ("combo_bootloader", "Alt + Bksp/Nav (53+57) → bootloader"),
+    ]
+    for name, desc in combo_rows:
+        badge_w = max(64, len(name) * 5.6 + 14)
+        p.append(rect(left_x, y - 12, badge_w, 18, COMBO_SERVICE_COLOR, COMBO_SERVICE_DARK, 1, 4))
+        p.append(text(left_x + badge_w / 2, y + 1.2, name, 8, "700", "#ffffff"))
+        p.append(text(left_x + badge_w + 10, y + 1.2, desc, 9, "600", "#e5e7eb", "start"))
+        y += 23
+    p.append(
+        text(
+            left_x,
+            y + 4,
+            "Обычное комбо 54+57 (Space/Sym + Bksp/Nav) → Enter; работает и в Game.",
+            9,
+            "600",
+            "#93c5fd",
+            "start",
+        )
+    )
+    y += 26
+
+    p.append(text(right_x, y2, "Сервисные клавиши и обозначения", 12, "700", "#fde68a", "start"))
+    y2 += 22
+    key_rows = [
+        ("BT CLR", "сбросить текущий BLE-профиль"),
+        ("BT0…BT4", "выбрать BLE-профиль 0–4"),
+        ("USB / BLE", "вывод на USB / Bluetooth"),
+        ("BT CLR ALL", "сбросить все BLE-профили"),
+        ("BOOT", "перейти в bootloader"),
+        ("TO Game / TO Base", "Base 11 → Game; Game 11 / Reset 11 → Base"),
+        ("LWin", "левая Windows-клавиша на слое Game (51)"),
+        ("Sp·Sym / Ent·Fun / Bksp·Nav", "тап — клавиша, удержание — слой"),
+        ("LMB / RMB / Wheel", "левая / правая / средняя кнопка мыши"),
+        ("▽ / пусто", "прозрачно (наследует нижний слой) / &none"),
+    ]
+    for key, desc in key_rows:
+        p.append(text(right_x, y2 + 1.2, key, 9, "700", "#fef3c7", "start"))
+        p.append(text(right_x + 250, y2 + 1.2, desc, 9, "500", "#e5e7eb", "start"))
+        y2 += 23
+
+    h = max(y, y2) + 18
+    return "".join(p), h
+
+
 def render(keymap, layout_path, out_svg, out_png, index_svg, index_png, width):
     layers, beh_names, combos = parse_keymap(keymap)
     keys = parse_layout(layout_path)
     if len(keys) != 61:
         sys.exit(f"в layout {len(keys)} клавиш, ожидалось 61")
-    if len(layers) != 6:
-        sys.exit(f"найдено слоёв: {len(layers)}, ожидалось 6")
+    if len(layers) != 7:
+        sys.exit(f"найдено слоёв: {len(layers)}, ожидалось 7")
     if any(len(t) != 61 for _, t in layers):
         sys.exit("не все слои содержат 61 биндинг")
 
@@ -583,6 +645,9 @@ def render(keymap, layout_path, out_svg, out_png, index_svg, index_png, width):
     for idx, (name, toks) in enumerate(layers):
         sec, h = layer_section(keys, idx, name, toks, beh_names, layer_names, section_w)
         sections.append((sec, h))
+
+    legend_sec, legend_h = legend_section(section_w)
+    sections.append((legend_sec, legend_h))
 
     write_svg(out_svg, section_w, sections)
     print(f"SVG: {out_svg}  ({section_w:.0f}px wide, {len(sections)} sections)")
