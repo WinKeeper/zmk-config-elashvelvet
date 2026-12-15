@@ -106,10 +106,9 @@
         lt_spc: layer_tap_space {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-            flavor = "tap-preferred";
-            tapping-term-ms = <150>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
             quick-tap-ms = <175>;
-            require-prior-idle-ms = <120>;
             bindings = <&mo>, <&kp>;
         };
 
@@ -344,6 +343,13 @@
             require-prior-idle-ms = <2000>;
             bindings = <&bootloader>;
         };
+
+        combo_mouse_toggle {
+            key-positions = <13 23>;
+            timeout-ms = <50>;
+            layers = <0>;
+            bindings = <&tog 1>;
+        };
     };
 
     scroll_up_listener: scroll_up_listener {
@@ -366,7 +372,7 @@
         &kp TAB &kp Q &kp W &kp E &kp R &kp T &mkp RCLK &kp Y &kp U &kp I &kp O &kp P &kp LBKT
         &kp LSHIFT &mt LGUI A &mt LALT S &mt LCTRL D &mt LSHIFT F &kp G &mkp MCLK &kp H &mt RSHIFT J &mt RCTRL K &mt RALT L &mt RGUI SEMI &kp SQT
         &kp LCTRL &kp Z &kp X &kp C &kp V &kp B &mkp LCLK &kp N &kp M &kp COMMA &kp PERIOD &kp SLASH &kp LS(N7)
-        &none &none &kp LALT &lt_spc 2 SPACE &lt_spc 4 RET &kp SPACE &lt_spc 3 BSPC &kp DEL &none &none
+        &none &none &kp LALT &lt_spc 2 SPACE &lt_spc 4 RET &kp DEL &lt_spc 3 BSPC &none &none &none
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
@@ -390,7 +396,7 @@
         &trans &kp EXCL &kp AT &kp HASH &kp LBRC &kp RBRC &trans &kp BSLH &kp N7 &kp N8 &kp N9 &kp KP_SLASH &kp KP_ASTERISK
         &trans &kp DOLLAR &kp PRCNT &kp CARET &kp LPAR &kp RPAR &trans &kp EQUAL &kp N4 &kp N5 &kp N6 &kp KP_DOT &kp KP_COMMA
         &trans &kp AMPS &kp ASTRK &kp LPAR &kp LBKT &kp RBKT &trans &kp DEL &kp N1 &kp N2 &kp N3 &kp KP_PLUS &kp ESCAPE
-        &none &none &trans &trans &trans &trans &kp N0 &kp BSPC &none &none
+        &none &none &trans &trans &trans &trans &kp N0 &trans &none &none
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
@@ -426,7 +432,7 @@
         &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
         &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
         &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
-        &none &none &bootloader &trans &trans &trans &trans &bootloader &none &none
+        &none &none &bootloader &trans &trans &trans &trans &trans &none &none
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };

@@ -49,6 +49,7 @@ SERVICE_COMBOS = {
     "combo_reset_layer_left",
     "combo_reset_layer_right",
     "combo_bootloader",
+    "combo_mouse_toggle",
 }
 
 KEY = 96                 # px per 100 layout units
@@ -246,10 +247,10 @@ def label_for(beh, args, beh_names, layer_names):
         layer, kc = (args.split() + ["?"])[:2]
         name = layer_names.get(int(layer) if layer.isdigit() else -1, "L" + layer)
         return (short(kc), LAYER_SHORT.get(name, name), "#ddd6fe")
-    if beh in ("&mo", "&to", "&sl"):
+    if beh in ("&mo", "&to", "&sl", "&tog"):
         name = layer_names.get(int(args) if args.isdigit() else -1, args)
         return (
-            {"&mo": "MO", "&to": "TO", "&sl": "Sticky"}[beh],
+            {"&mo": "MO", "&to": "TO", "&sl": "Sticky", "&tog": "TOG"}[beh],
             LAYER_SHORT.get(name, name),
             "#d1fae5" if beh != "&sl" else "#fef3c7",
         )
