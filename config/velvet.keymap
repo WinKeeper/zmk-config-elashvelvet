@@ -119,12 +119,12 @@
             mods = <(MOD_LSFT)>;
         };
 
-        rsr_vol: rsr_vol {
+        rsr_wheel: rsr_wheel {
             compatible = "zmk,behavior-runtime-sensor-rotate";
             #sensor-binding-cells = <0>;
             tap-ms = <5>;
-            cw-binding = <&kp C_VOL_UP>;
-            ccw-binding = <&kp C_VOL_DN>;
+            cw-binding = <&msc SCRL_UP>;
+            ccw-binding = <&msc SCRL_DOWN>;
         };
     };
 
@@ -367,7 +367,7 @@
         &kp LCTRL &kp Z &kp X &kp C &kp V &kp B &mkp LCLK &kp N &kp M &kp COMMA &kp PERIOD &kp SLASH &kp LS(N7)
         &none &none &kp LALT &lt_spc 2 SPACE &lt_spc 4 RET &kp DEL &lt_spc 3 BSPC &none &none &none
             >;
-            sensor-bindings = <&rsr_vol &rsr_trans>;
+            sensor-bindings = <&rsr_wheel &rsr_trans>;
         };
 
         Mouse {
@@ -379,7 +379,7 @@
         &trans &trans &trans &trans &trans &scroll_down MOVE_Y(-14) &mkp LCLK &trans &trans &trans &trans &trans &trans
         &none &none &mkp MCLK &mkp LCLK &mkp RCLK &trans &trans &trans &none &none
             >;
-            sensor-bindings = <&rsr_vol &rsr_trans>;
+            sensor-bindings = <&rsr_wheel &rsr_trans>;
         };
 
         Symbols {
@@ -391,7 +391,7 @@
         &trans &kp AMPS &kp ASTRK &kp LPAR &kp LBKT &kp RBKT &trans &kp DEL &kp N1 &kp N2 &kp N3 &kp KP_PLUS &kp ESCAPE
         &none &none &trans &trans &trans &trans &kp N0 &trans &none &none
             >;
-            sensor-bindings = <&rsr_vol &rsr_trans>;
+            sensor-bindings = <&rsr_wheel &rsr_trans>;
         };
 
         Navigation {
@@ -403,7 +403,7 @@
         &trans &none &kp K_MUTE &kp K_VOL_DN &kp K_VOL_UP &scroll_down MOVE_Y(-14) &trans &trans &trans &trans &trans &trans &trans
         &none &none &trans &trans &trans &trans &trans &trans &none &none
             >;
-            sensor-bindings = <&rsr_vol &rsr_trans>;
+            sensor-bindings = <&rsr_wheel &rsr_trans>;
         };
 
         Functions {
@@ -415,7 +415,7 @@
         &trans &trans &trans &m0 &trans &trans &trans &trans &trans &trans &trans &kp PRINTSCREEN &trans
         &none &none &trans &trans &trans &trans &trans &trans &none &none
             >;
-            sensor-bindings = <&rsr_vol &rsr_trans>;
+            sensor-bindings = <&rsr_wheel &rsr_trans>;
         };
 
         Reset {
@@ -427,7 +427,7 @@
         &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
         &none &none &bootloader &trans &trans &trans &trans &trans &none &none
             >;
-            sensor-bindings = <&rsr_vol &rsr_trans>;
+            sensor-bindings = <&rsr_wheel &rsr_trans>;
         };
     };
 };
