@@ -593,14 +593,25 @@ def legend_section(width):
         text(
             left_x,
             y + 4,
-            "Обычное комбо 54+57 (Space/Sym + Bksp/Nav) → Enter; работает и в Game.",
+            "Обычное комбо 54+57 → Enter работает и в Game; G+H — смена языка (Win+Space).",
             9,
             "600",
             "#93c5fd",
             "start",
         )
     )
-    y += 26
+    p.append(
+        text(
+            left_x,
+            y + 26,
+            "В Game: 54 = Space, 55 = Enter, 57 = Bksp — обычные клавиши без удержания слоёв.",
+            9,
+            "600",
+            "#93c5fd",
+            "start",
+        )
+    )
+    y += 50
 
     p.append(text(right_x, y2, "Сервисные клавиши и обозначения", 12, "700", "#fde68a", "start"))
     y2 += 22
@@ -612,7 +623,7 @@ def legend_section(width):
         ("BOOT", "перейти в bootloader"),
         ("TO Game / TO Base", "Base 11 → Game; Game 11 / Reset 11 → Base"),
         ("LWin", "левая Windows-клавиша на слое Game (51)"),
-        ("Sp·Sym / Ent·Fun / Bksp·Nav", "тап — клавиша, удержание — слой"),
+        ("Sp·Sym / Ent·Fun / Bksp·Nav", "тап — клавиша, удержание — слой (в Game — обычные)"),
         ("LMB / RMB / Wheel", "левая / правая / средняя кнопка мыши"),
         ("▽ / пусто", "прозрачно (наследует нижний слой) / &none"),
     ]
