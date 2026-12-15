@@ -427,10 +427,10 @@ layers:
   - LGUI
   - {type: none}
   - $$mdi:apple-keyboard-option$$
-  - {t: '$$mdi:keyboard-space$$', h: Symbols}
-  - {t: '$$mdi:keyboard-return$$', h: Functions}
+  - $$mdi:keyboard-space$$
+  - {t: '$$mdi:keyboard-return$$', type: enter}
   - $$mdi:backspace-reverse$$
-  - {t: '$$mdi:backspace-outline$$', h: Navigation}
+  - {t: '$$mdi:backspace-outline$$', type: backspace}
   - {type: none}
   - {type: none}
   - {type: none}
@@ -497,7 +497,7 @@ combos:
   l: [Base]
 - p: [30, 32]
   k: Gui+$$mdi:keyboard-space$$
-  l: [Base]
+  l: [Base, Game]
 - p: [28, 42]
   k: {t: \, s: '|'}
   l: [Base]
