@@ -49,7 +49,6 @@ SERVICE_COMBOS = {
     "combo_reset_layer_left",
     "combo_reset_layer_right",
     "combo_bootloader",
-    "combo_mouse_toggle",
 }
 
 KEY = 96                 # px per 100 layout units

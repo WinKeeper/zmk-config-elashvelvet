@@ -343,13 +343,6 @@
             require-prior-idle-ms = <2000>;
             bindings = <&bootloader>;
         };
-
-        combo_mouse_toggle {
-            key-positions = <13 23>;
-            timeout-ms = <50>;
-            layers = <0>;
-            bindings = <&tog 1>;
-        };
     };
 
     scroll_up_listener: scroll_up_listener {

@@ -157,8 +157,6 @@ parse_config:
       tap: "?"
     "&kp KP_NUMLOCK":
       tap: "Num"
-    "&tog 1":
-      tap: "Mouse"
 
     # Numpad
     "&kp KP_PLUS":
