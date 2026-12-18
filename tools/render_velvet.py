@@ -259,7 +259,11 @@ def label_for(beh, args, beh_names, layer_names):
         return (short(args.split()[0] if args else "MB1"), None, None)
     if beh == "&bt":
         if args.startswith("BT_SEL"):
-            return ("BT" + args.split()[-1], None, None)
+            try:
+                n = int(args.split()[-1]) + 1
+                return (f"BT{n}", None, None)
+            except ValueError:
+                return ("BT" + args.split()[-1], None, None)
         if args == "BT_CLR":
             return ("BT CLR", None, None)
         if args == "BT_CLR_ALL":
@@ -611,13 +615,24 @@ def legend_section(width):
             "start",
         )
     )
-    y += 50
+    p.append(
+        text(
+            left_x,
+            y + 48,
+            "Символьные комбо работают на Base и Symbols; сервисные (красные) — только на Base.",
+            9,
+            "600",
+            "#93c5fd",
+            "start",
+        )
+    )
+    y += 74
 
     p.append(text(right_x, y2, "Сервисные клавиши и обозначения", 12, "700", "#fde68a", "start"))
     y2 += 22
     key_rows = [
         ("BT CLR", "сбросить текущий BLE-профиль"),
-        ("BT0…BT4", "выбрать BLE-профиль 0–4"),
+        ("BT1…BT5", "выбрать BLE-профиль 1–5"),
         ("USB / BLE", "вывод на USB / Bluetooth"),
         ("BT CLR ALL", "сбросить все BLE-профили"),
         ("BOOT", "перейти в bootloader"),

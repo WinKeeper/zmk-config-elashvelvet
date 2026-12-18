@@ -142,189 +142,189 @@
         combo_lparen {
             key-positions = <29 33>;
             timeout-ms = <50>;
-            layers = <0>;
+            layers = <0 2>;
             bindings = <&kp LPAR>;
         };
 
         combo_lbrace {
             key-positions = <28 34>;
             timeout-ms = <50>;
-            layers = <0>;
+            layers = <0 2>;
             bindings = <&kp LBRC>;
         };
 
         combo_lbracket {
             key-positions = <27 35>;
             timeout-ms = <50>;
-            layers = <0>;
+            layers = <0 2>;
             bindings = <&kp LBKT>;
         };
 
         combo_plus {
             key-positions = <32 33>;
             timeout-ms = <50>;
-            layers = <0>;
+            layers = <0 2>;
             bindings = <&kp PLUS>;
         };
 
         combo_minus {
             key-positions = <33 34>;
             timeout-ms = <50>;
-            layers = <0>;
+            layers = <0 2>;
             bindings = <&kp MINUS>;
         };
 
         combo_period {
             key-positions = <34 35>;
             timeout-ms = <50>;
-            layers = <0>;
+            layers = <0 2>;
             bindings = <&kp DOT>;
         };
 
         combo_equal {
             key-positions = <20 21>;
             timeout-ms = <50>;
-            layers = <0>;
+            layers = <0 2>;
             bindings = <&kp EQUAL>;
         };
 
         combo_caret {
             key-positions = <21 22>;
             timeout-ms = <50>;
-            layers = <0>;
+            layers = <0 2>;
             bindings = <&kp CARET>;
         };
 
         combo_semicolon {
             key-positions = <21 33>;
             timeout-ms = <50>;
-            layers = <0>;
+            layers = <0 2>;
             bindings = <&kp SEMI>;
         };
 
         combo_ampersand {
             key-positions = <21 35>;
             timeout-ms = <50>;
-            layers = <0>;
+            layers = <0 2>;
             bindings = <&kp AMPS>;
         };
 
         combo_asterisk {
             key-positions = <33 45>;
             timeout-ms = <50>;
-            layers = <0>;
+            layers = <0 2>;
             bindings = <&kp ASTRK>;
         };
 
         combo_comma {
             key-positions = <34 46>;
             timeout-ms = <50>;
-            layers = <0>;
+            layers = <0 2>;
             bindings = <&kp COMMA>;
         };
 
         combo_underscore {
             key-positions = <46 47>;
             timeout-ms = <50>;
-            layers = <0>;
+            layers = <0 2>;
             bindings = <&kp UNDER>;
         };
 
         combo_at {
             key-positions = <14 15>;
             timeout-ms = <50>;
-            layers = <0>;
+            layers = <0 2>;
             bindings = <&kp AT>;
         };
 
         combo_percent {
             key-positions = <15 16>;
             timeout-ms = <50>;
-            layers = <0>;
+            layers = <0 2>;
             bindings = <&kp PRCNT>;
         };
 
         combo_exclam {
             key-positions = <15 27>;
             timeout-ms = <50>;
-            layers = <0>;
+            layers = <0 2>;
             bindings = <&kp EXCL>;
         };
 
         combo_colon {
             key-positions = <15 29>;
             timeout-ms = <50>;
-            layers = <0>;
+            layers = <0 2>;
             bindings = <&kp COLON>;
         };
 
         combo_apostrophe {
             key-positions = <27 28>;
             timeout-ms = <50>;
-            layers = <0>;
+            layers = <0 2>;
             bindings = <&kp SQT>;
         };
 
         combo_quotes {
             key-positions = <28 29>;
             timeout-ms = <50>;
-            layers = <0>;
+            layers = <0 2>;
             bindings = <&kp DQT>;
         };
 
         combo_grave {
             key-positions = <30 32>;
             timeout-ms = <50>;
-            layers = <0 6>;
+            layers = <0 2 6>;
             bindings = <&kp LG(SPACE)>;
         };
 
         combo_backslash {
             key-positions = <28 42>;
             timeout-ms = <50>;
-            layers = <0>;
+            layers = <0 2>;
             bindings = <&kp BSLH>;
         };
 
         combo_pipe {
             key-positions = <29 43>;
             timeout-ms = <50>;
-            layers = <0>;
+            layers = <0 2>;
             bindings = <&kp PIPE>;
         };
 
         combo_thumb_enter {
             key-positions = <54 57>;
             timeout-ms = <100>;
-            layers = <0 6>;
+            layers = <0 2 6>;
             bindings = <&kp RET>;
         };
 
         combo_rparen {
             key-positions = <42 46>;
             timeout-ms = <50>;
-            layers = <0>;
+            layers = <0 2>;
             bindings = <&kp RPAR>;
         };
 
         combo_rbrace {
             key-positions = <41 47>;
             timeout-ms = <50>;
-            layers = <0>;
+            layers = <0 2>;
             bindings = <&kp RBRC>;
         };
 
         combo_rbracket {
             key-positions = <40 48>;
             timeout-ms = <50>;
-            layers = <0>;
+            layers = <0 2>;
             bindings = <&kp RBKT>;
         };
 
         combo_less_than {
             key-positions = <47 48>;
             timeout-ms = <50>;
-            layers = <0>;
+            layers = <0 2>;
             bindings = <&kp LT>;
         };
 
@@ -393,7 +393,7 @@
         &kp TAB &kp Q &kp W &kp E &kp R &kp T &mkp RCLK &kp Y &kp U &kp I &kp O &kp P &kp LBKT
         &kp LSHIFT &mt LGUI A &mt LALT S &mt LCTRL D &mt LSHIFT F &kp G &mkp MCLK &kp H &mt RSHIFT J &mt RCTRL K &mt RALT L &mt RGUI SEMI &kp SQT
         &kp LCTRL &kp Z &kp X &kp C &kp V &kp B &mkp LCLK &kp N &kp M &kp COMMA &kp PERIOD &kp SLASH &kp LS(N7)
-        &none &none &kp LALT &lt_spc 2 SPACE &lt_spc 4 RET &kp DEL &lt_spc 3 BSPC &none &none &none
+        &scroll_down MOVE_Y(-14) &scroll_up MOVE_Y(14) &kp LALT &lt_spc 2 SPACE &lt_spc 4 RET &kp DEL &lt_spc 3 BSPC &none &none &none
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
@@ -404,7 +404,7 @@
         &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
         &trans &trans &trans &trans &trans &scroll_up MOVE_Y(14) &mkp RCLK &trans &trans &trans &trans &trans &trans
         &trans &trans &trans &trans &trans &trans &mkp MCLK &trans &trans &trans &trans &trans &trans
-        &trans &trans &trans &trans &trans &scroll_down MOVE_Y(-14) &mkp LCLK &trans &trans &trans &trans &trans &trans
+        &trans &kp LC(Z) &kp LC(X) &kp LC(C) &kp LC(V) &scroll_down MOVE_Y(-14) &mkp LCLK &trans &trans &trans &trans &trans &trans
         &none &none &mkp MCLK &mkp LCLK &mkp RCLK &trans &trans &trans &none &none
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
@@ -438,7 +438,7 @@
             display-name = "Functions";
             bindings = <
         &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 &kp F6 &kp F7 &kp F8 &kp F9 &kp F10 &kp F11 &kp F12
-        &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+        &trans &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4 &trans &trans &trans &trans &trans &trans &trans
         &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
         &trans &trans &trans &m0 &trans &trans &trans &trans &trans &trans &trans &kp PRINTSCREEN &trans
         &none &none &trans &trans &trans &trans &trans &trans &none &none
