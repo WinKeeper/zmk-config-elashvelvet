@@ -52,8 +52,8 @@ layers:
   - {t: ., s: '>'}
   - {t: /, s: '?'}
   - '?'
-  - {type: none}
-  - {type: none}
+  - '&scroll_down MOVE_Y(-14)'
+  - '&scroll_up MOVE_Y(14)'
   - $$mdi:apple-keyboard-option$$
   - {t: '$$mdi:keyboard-space$$', h: Symbols}
   - {t: '$$mdi:keyboard-return$$', h: Functions}
@@ -102,10 +102,10 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - Ctl+Z
+  - Ctl+X
+  - Ctl+C
+  - Ctl+V
   - '&scroll_down MOVE_Y(-14)'
   - '&mkp LCLK'
   - {t: ▽, type: trans}
@@ -262,11 +262,11 @@ layers:
   - F11
   - F12
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - {t: '$$mdi:bluetooth-connect$$', h: '1'}
+  - {t: '$$mdi:bluetooth-connect$$', h: '2'}
+  - {t: '$$mdi:bluetooth-connect$$', h: '3'}
+  - {t: '$$mdi:bluetooth-connect$$', h: '4'}
+  - {t: '$$mdi:bluetooth-connect$$', h: '5'}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -440,85 +440,85 @@ combos:
   l: [Base]
 - p: [29, 33]
   k: (
-  l: [Base]
+  l: [Base, Symbols]
 - p: [28, 34]
   k: '{'
-  l: [Base]
+  l: [Base, Symbols]
 - p: [27, 35]
   k: {t: '[', s: '{'}
-  l: [Base]
+  l: [Base, Symbols]
 - p: [32, 33]
   k: +
-  l: [Base]
+  l: [Base, Symbols]
 - p: [33, 34]
   k: {t: '-', s: _}
-  l: [Base]
+  l: [Base, Symbols]
 - p: [34, 35]
   k: {t: ., s: '>'}
-  l: [Base]
+  l: [Base, Symbols]
 - p: [20, 21]
   k: {t: '=', s: +}
-  l: [Base]
+  l: [Base, Symbols]
 - p: [21, 22]
   k: ^
-  l: [Base]
+  l: [Base, Symbols]
 - p: [21, 33]
   k: {t: ;, s: ':'}
-  l: [Base]
+  l: [Base, Symbols]
 - p: [21, 35]
   k: '&'
-  l: [Base]
+  l: [Base, Symbols]
 - p: [33, 45]
   k: '*'
-  l: [Base]
+  l: [Base, Symbols]
 - p: [34, 46]
   k: {t: ',', s: <}
-  l: [Base]
+  l: [Base, Symbols]
 - p: [46, 47]
   k: _
-  l: [Base]
+  l: [Base, Symbols]
 - p: [14, 15]
   k: '@'
-  l: [Base]
+  l: [Base, Symbols]
 - p: [15, 16]
   k: '%'
-  l: [Base]
+  l: [Base, Symbols]
 - p: [15, 27]
   k: '!'
-  l: [Base]
+  l: [Base, Symbols]
 - p: [15, 29]
   k: ':'
-  l: [Base]
+  l: [Base, Symbols]
 - p: [27, 28]
   k: {t: '''', s: '"'}
-  l: [Base]
+  l: [Base, Symbols]
 - p: [28, 29]
   k: '"'
-  l: [Base]
+  l: [Base, Symbols]
 - p: [30, 32]
   k: Gui+$$mdi:keyboard-space$$
-  l: [Base, Game]
+  l: [Base, Symbols, Game]
 - p: [28, 42]
   k: {t: \, s: '|'}
-  l: [Base]
+  l: [Base, Symbols]
 - p: [29, 43]
   k: '|'
-  l: [Base]
+  l: [Base, Symbols]
 - p: [54, 57]
   k: {t: '$$mdi:keyboard-return$$', type: enter}
-  l: [Base, Game]
+  l: [Base, Symbols, Game]
 - p: [42, 46]
   k: )
-  l: [Base]
+  l: [Base, Symbols]
 - p: [41, 47]
   k: '}'
-  l: [Base]
+  l: [Base, Symbols]
 - p: [40, 48]
   k: {t: ']', s: '}'}
-  l: [Base]
+  l: [Base, Symbols]
 - p: [47, 48]
   k: <
-  l: [Base]
+  l: [Base, Symbols]
 - p: [12, 16]
   k: '&studio_unlock'
   l: [Base]
