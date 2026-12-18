@@ -36,7 +36,7 @@
         reg = <0>;
         spi-max-frequency = <2000000>;
         irq-gpios = <&gpio1 0 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
-        cpi = <640>;
+        cpi = <800>;
         evt-type = <INPUT_EV_REL>;
         x-input-code = <INPUT_REL_X>;
         y-input-code = <INPUT_REL_Y>;
@@ -59,7 +59,7 @@
 
         move {
             layers = <0 1>;
-            input-processors = <&mouse_runtime_input_processor &auto_mouse_layer 1 1000>;
+            input-processors = <&mouse_runtime_input_processor &zip_xy_scaler 4 5 &auto_mouse_layer 1 1000>;
         };
 
         scroller {
